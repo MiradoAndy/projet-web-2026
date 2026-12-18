@@ -1,0 +1,15 @@
+# Dépendances Composer
+vendor/
+
+# Base SQLite générée au premier lancement
+data/*.sqlite
+data/*.sqlite-journal
+data/*.sqlite-wal
+data/*.sqlite-shm
+
+# Fichiers d'éditeur et de système
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
