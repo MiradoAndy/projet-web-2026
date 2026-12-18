@@ -13,3 +13,7 @@ data/*.sqlite-shm
 .claude/
 .DS_Store
 Thumbs.db
+
+# Documents personnels d'explication (non publiés)
+EXPLICATION-PROJET.md
+FICHIERS-MODIFIES.md
