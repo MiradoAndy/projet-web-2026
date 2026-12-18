@@ -50,7 +50,7 @@ final class Devis
         $remise = Argent::pourcentage($sousTotal, $remiseChoisie['pourcentage']);
 
         $net = $sousTotal - $remise;
-        $taxe = $this->taxe($demande['adultes'], $nuits);
+        $taxe = self::taxe($demande['adultes'], $nuits);
 
         $acompteTotal = Dates::ecartJours($jour, $demande['arrivee']) < self::JOURS_AVANT_ARRIVEE_ACOMPTE_TOTAL;
 
@@ -64,13 +64,13 @@ final class Devis
             'net' => $net,
             'taxe' => $taxe,
             'total' => $net + $taxe,
-            'acompte' => $this->acompte($net, $acompteTotal),
+            'acompte' => self::acompte($net, $acompteTotal),
             'acompte_total' => $acompteTotal,
         ];
     }
 
     /** R11 : 2 000 Ar par adulte et par nuit, sur les 7 premières nuits ; enfants exonérés, jamais remisée. */
-    public function taxe(int $adultes, int $nuits): int
+    public static function taxe(int $adultes, int $nuits): int
     {
         return self::TAXE_PAR_ADULTE_ET_NUIT * $adultes * min($nuits, self::NUITS_TAXEES);
     }
@@ -79,7 +79,7 @@ final class Devis
      * R12 : 30 % du net, arrondi au millier d'ariary supérieur, sans dépasser le net.
      * Si l'arrivée est dans moins de 7 jours, le net entier est exigé.
      */
-    public function acompte(int $net, bool $netEntier): int
+    public static function acompte(int $net, bool $netEntier): int
     {
         if ($netEntier) {
             return $net;

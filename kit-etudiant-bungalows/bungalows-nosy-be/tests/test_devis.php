@@ -46,13 +46,12 @@ essai('Un séjour annulé ne compte pas', $remises->sejoursTermines('faly@exempl
 $db = baseDemo();
 
 titre('Taxe de séjour (R11) et acompte (R12)');
-$devis = new Devis($db);
-essai('Taxe : 2 adultes, 3 nuits = 12 000', $devis->taxe(2, 3), 12000);
-essai('Taxe : plafonnée à 7 nuits (14 nuits = 28 000 pour 2 adultes)', $devis->taxe(2, 14), 28000);
-essai('Taxe : les enfants ne comptent pas (calculée sur les adultes seulement)', $devis->taxe(3, 5), 30000);
-essai('Acompte : 30 % de 1 198 800 = 359 640, arrondi à 360 000', $devis->acompte(1198800, false), 360000);
-essai('Acompte : jamais plus que le net', $devis->acompte(500, false), 500);
-essai('Acompte : net entier si arrivée dans moins de 7 jours', $devis->acompte(2340000, true), 2340000);
+essai('Taxe : 2 adultes, 3 nuits = 12 000', Devis::taxe(2, 3), 12000);
+essai('Taxe : plafonnée à 7 nuits (14 nuits = 28 000 pour 2 adultes)', Devis::taxe(2, 14), 28000);
+essai('Taxe : les enfants ne comptent pas (calculée sur les adultes seulement)', Devis::taxe(3, 5), 30000);
+essai('Acompte : 30 % de 1 198 800 = 359 640, arrondi à 360 000', Devis::acompte(1198800, false), 360000);
+essai('Acompte : jamais plus que le net', Devis::acompte(500, false), 500);
+essai('Acompte : net entier si arrivée dans moins de 7 jours', Devis::acompte(2340000, true), 2340000);
 
 titre('Devis : exemples B, C, D, D2, F, G de l\'énoncé (date du jour 2026-12-18 sauf G)');
 $b = devisDe($db, ['arrivee' => '2027-02-08', 'depart' => '2027-02-15']);
