@@ -55,7 +55,7 @@ Architecture proposée (à valider ensemble, à noter dans NOTES.md):
 NIVEAU 1 - Disponibilité et validation  (R1, R2, R3, R4)
 ---------------------------------------------------------
 Avant de coder (à faire à la main, à deux):
-  ☐ (M+K) Compléter le tableau des 4 chevauchements (10→14/14→16, 10→14/13→15, 10→20/12→13, 10→12/10→12)
+  ✔ (M+K) Compléter le tableau des 4 chevauchements (10→14/14→16, 10→14/13→15, 10→20/12→13, 10→12/10→12)
   ☐ (M) Dessiner les deux segments sur papier, déduire la condition à 2 comparaisons
   ☐ (K) Répondre à la Question 1 dans NOTES.md (condition unique de chevauchement)
   ☐ (K) Répondre à la Question 2 dans NOTES.md (arrivée le jour d'un départ : exemple réel)
@@ -75,12 +75,12 @@ Mirado - Validation de la demande (R1, R3, R4):
   ☐ (M) Commit + hash dans journal-ETU (M)
 
 Kanty - Disponibilité (R2):
-  ☐ (K) Requête SQL qui COMPTE les conflits : arrivee < :depart AND depart > :arrivee
-  ☐ (K) Filtrer statut = 'CONFIRMEE' (une réservation ANNULEE ne bloque pas)
-  ☐ (K) Paramètres liés (requêtes préparées), AUCUNE boucle PHP sur les réservations
-  ☐ (K) Ajouter la table fermeture avec les mêmes bornes (debut < :depart AND fin > :arrivee)
-  ☐ (K) Paramètre optionnel « ignorer la réservation n° X » (pour modifier un séjour)
-  ☐ (K) Message de refus clair (occupé / fermeture)
+  ✔ (K) Requête SQL qui COMPTE les conflits : arrivee < :depart AND depart > :arrivee
+  ✔ (K) Filtrer statut = 'CONFIRMEE' (une réservation ANNULEE ne bloque pas)
+  ✔ (K) Paramètres liés (requêtes préparées), AUCUNE boucle PHP sur les réservations
+  ✔ (K) Ajouter la table fermeture avec les mêmes bornes (debut < :depart AND fin > :arrivee)
+  ✔ (K) Paramètre optionnel « ignorer la réservation n° X » (pour modifier un séjour)
+  ✔ (K) Message de refus clair (occupé / fermeture)
   ☐ (K) Commit + hash dans journal-ETU (K)
 
 Route et page (à deux):
