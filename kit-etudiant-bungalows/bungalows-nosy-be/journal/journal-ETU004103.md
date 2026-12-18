@@ -18,6 +18,12 @@
 | 8 | 18/12 14h39 | 2 | Affichage du devis complet dans `POST /devis` | `e287ec4` | Faly, Vanille 8 → 13 février, 3 adultes + 1 enfant : acompte 259 000 Ar | Les montants sont des entiers, le nombre de nuits est du texte (sinon « 5 Ar » s'afficherait) |
 | 9 | 18/12 14h53 | 2 | Tests des remises, de la taxe et de l'acompte | `b83daa5` | 41 nouveaux essais, exemples B, C, D, D2, F, G | Au premier lancement un essai a échoué : mon attendu était faux (un séjour dont le départ est le jour même est terminé) |
 | 10 | 18/12 15h03 | 2 | Relecture : `taxe` et `acompte` deviennent statiques | `5d28377` | 105 essais réussis | Remarque de Mirado (voir relectures) |
+| 11 | 18/12 15h41 | 3 | Réservation sûre : `BEGIN IMMEDIATE`, `COMMIT`/`ROLLBACK` dans un `finally`, route `POST /reserver` (R15) | `06834cb` | Vanille 10 → 15 août 2027 : net 1 458 000, taxe 20 000, acompte 438 000 ; le même séjour une seconde fois : refusé | `BEGIN IMMEDIATE` et non `beginTransaction()` (mode différé) ; le délai d'attente de SQLite passe de 60 à 5 secondes dans `Base` |
+| 12 | 18/12 15h50 | 3 | `concurrence.php` et réponses aux questions 6 et 7 | `9885fa9` | Sans verrou : 2 réservations pour le même bungalow ; avec verrou : « database is locked » puis un seul séjour | Pour voir le refus tout de suite, `PDO::ATTR_TIMEOUT` vaut 0 dans le script |
+| 13 | 18/12 16h02 | 3 | Tests de réservation et des séjours terminés (R9) | `f19993b` | 20 essais : doublon refusé, annulée puis recréée, exception pendant la réservation, séjour annulé ou futur non compté | La base reste utilisable après une exception (le `finally` ferme la transaction) |
+| 14 | 18/12 16h06 | Bonus | Bonus A : prochaine arrivée libre, formulaire et affichage dans la page | `d33feda` | Ylang 3 nuits dès le 8 janvier : le 16 ; Vanille 4 nuits dès le 26 février : le 8 mars (fermeture) ; aucune dans l'année : `null` | Réutilise `Disponibilite::estLibre` : réservations et fermetures déjà gérées |
+| 15 | 18/12 16h18 | 3 | Relecture : des tests de transaction qui détectent vraiment une transaction ouverte | `0a7405e` | Les tests échouent si le `ROLLBACK` est retiré ; 177 essais réussis | Remarque de Mirado (voir relectures) ; voir le bogue instructif de `NOTES.md` |
+| 16 | 18/12 16h23 | 3 | Captures d'écran : une réservation et une annulation | `9ced728` | Réservation de Faly (acompte 259 000 Ar) et annulation de Rakoto le 3 janvier (pénalité 136 800 Ar) | Pages enregistrées avec `curl` puis photographiées avec Edge sans fenêtre |
 
 ## Relectures croisées
 
@@ -27,7 +33,7 @@
 |---|---|---|---|
 | 1 | `ff9b837` | Un nombre d'adultes négatif donne deux refus qui se contredisent (« au moins un adulte » et « négatif ») : n'en garder qu'un | `628f069` |
 | 2 | `631189c` | Les constantes de `Saison` (Noël, séjour minimal) sont au milieu de la classe : les regrouper en tête pour trouver tous les chiffres au même endroit | `8289b45` |
-| 3 | | | |
+| 3 | `b935391` | Le formatage des montants (`number_format`) est écrit deux fois, dans `Annulation` et dans la route : le mettre dans `Argent::formater` | `1d916f5` |
 
 ## Étiquettes de fin de niveau posées par moi
 
@@ -35,4 +41,4 @@
 |---|---|---|
 | 1 | `niveau-1` (vérifiée en ligne) | `1c8f1b3` |
 | 2 | `niveau-2` | `5d28377` |
-| 3 | `niveau-3` | |
+| 3 | `niveau-3` (posée par Mirado, vérifiée en ligne) | `0a7405e` |
