@@ -99,13 +99,13 @@ Jeux d'essai niveau 1 (date du jour = 2026-12-18) - à cocher un par un:
   ✔ (M) Vanille 10→10 fév : refus départ pas après arrivée
   ✔ (M) Vanille 10 fév→13 mars : refus plus de 30 nuits
   ✔ (M) Ylang 10→12 déc 2026 : refus arrivée dans le passé
-  ☐ (K) Ylang 14→16 janv 2027 : refus occupé (Rasoa)
-  ☐ (K) Ylang 13→15 janv : refus occupé (une nuit en commun)
-  ☐ (K) Ylang 12→16 janv : refus occupé
-  ☐ (K) Ylang 16→18 janv : accepté (arrivée le jour d'un départ)
-  ☐ (K) Vanille 2→4 mars 2027 : refus occupé (fermeture)
-  ☐ (K) Vanille 27 fév→1er mars : accepté (départ le jour de la fermeture)
-  ☐ (K) Vanille 8→10 mars : accepté (arrivée le jour de la réouverture)
+  ✔ (K) Ylang 14→16 janv 2027 : refus occupé (Rasoa)
+  ✔ (K) Ylang 13→15 janv : refus occupé (une nuit en commun)
+  ✔ (K) Ylang 12→16 janv : refus occupé
+  ✔ (K) Ylang 16→18 janv : accepté (arrivée le jour d'un départ)
+  ✔ (K) Vanille 2→4 mars 2027 : refus occupé (fermeture)
+  ✔ (K) Vanille 27 fév→1er mars : accepté (départ le jour de la fermeture)
+  ✔ (K) Vanille 8→10 mars : accepté (arrivée le jour de la réouverture)
 
 Fin du niveau 1:
   ☐ (M+K) Relecture croisée : M relit le code de K, K relit le code de M (noter hash relu, remarque, hash de suite)
