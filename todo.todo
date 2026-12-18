@@ -139,13 +139,13 @@ Mirado - Saisons, week-end, séjour minimal (R5, R6, R7):
   ☐ (M) Commit par tâche + hash dans journal-ETU (M)
 
 Kanty - Remises, taxe, acompte (R8 à R12):
-  ☐ (K) R8 : remise de durée 10 % à partir de 7 nuits, 15 % à partir de 14 nuits
-  ☐ (K) R9 : compter les séjours terminés en SQL (CONFIRMEE, depart <= date du jour, courriel
+  ✔ (K) R8 : remise de durée 10 % à partir de 7 nuits, 15 % à partir de 14 nuits
+  ✔ (K) R9 : compter les séjours terminés en SQL (CONFIRMEE, depart <= date du jour, courriel
           normalisé : LOWER(TRIM(email)) + trim/minuscule côté PHP)
-  ☐ (K) R9 : fidélité 5 % (>= 2 séjours) ou 8 % (>= 5) ; NON APPLICABLE si une nuit est de haute saison
-  ☐ (K) R10 : garder la plus forte remise, égalité de pourcentage = remise de durée retenue
+  ✔ (K) R9 : fidélité 5 % (>= 2 séjours) ou 8 % (>= 5) ; NON APPLICABLE si une nuit est de haute saison
+  ✔ (K) R10 : garder la plus forte remise, égalité de pourcentage = remise de durée retenue
   ☐ (K) R10 : montant de remise = intdiv(sous_total * pct + 50, 100), arrondi 0,5 vers le haut
-  ☐ (K) Pourcentages en constantes nommées (ne pas les écrire en dur à deux endroits)
+  ✔ (K) Pourcentages en constantes nommées (ne pas les écrire en dur à deux endroits)
   ☐ (K) R11 : taxe = 2 000 Ar * adultes * min(nuits, 7) ; enfants exonérés ; jamais remisée
   ☐ (K) R12 : acompte = 30 % du NET arrondi au millier supérieur, plafonné au net
   ☐ (K) R12 : si arrivée dans moins de 7 jours (écart date du jour → arrivée < 7) : net entier
