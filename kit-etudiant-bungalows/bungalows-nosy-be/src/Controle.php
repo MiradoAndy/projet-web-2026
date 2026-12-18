@@ -34,7 +34,15 @@ final class Controle
         $erreurs = Validation::erreurs($demande, $bungalow, $jour);
 
         // 2. Les contrôles suivants n'ont de sens que si la demande est valide.
-        //    (Ils sont ajoutés ici : séjour minimal au niveau 2, disponibilité au niveau 1.)
+        //    Ils peuvent s'afficher ensemble (séjour minimal au niveau 2, disponibilité R2).
+        if ($erreurs === []) {
+            $disponibilite = new Disponibilite($db);
+            $erreurs = array_merge(
+                $erreurs,
+                $disponibilite->refus((int) $bungalow['id'], $demande['arrivee'], $demande['depart'])
+            );
+        }
+
         return $erreurs;
     }
 }
