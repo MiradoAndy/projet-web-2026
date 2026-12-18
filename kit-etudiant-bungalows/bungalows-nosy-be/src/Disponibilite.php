@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
+use InvalidArgumentException;
 use PDO;
 
 /**
@@ -29,6 +30,11 @@ final class Disponibilite
      */
     public function conflits(int $idBungalow, string $arrivee, string $depart, ?int $ignorer = null): array
     {
+        // Une période à l'envers ne chevauche rien : sans cette garde, elle passerait pour « libre ».
+        if ($depart <= $arrivee) {
+            throw new InvalidArgumentException('Le départ doit être strictement après l\'arrivée.');
+        }
+
         $requete = $this->db->prepare(
             "SELECT
                 (SELECT COUNT(*) FROM reservation

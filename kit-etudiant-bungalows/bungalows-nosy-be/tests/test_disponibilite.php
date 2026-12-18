@@ -42,6 +42,15 @@ essai('Ylang 14 → 16 janvier en ignorant la réservation de Rasoa : libre',
     $disponibilite->estLibre(1, '2027-01-14', '2027-01-16', $idRasoa), true);
 essai('Ylang 14 → 16 janvier sans ignorer : occupé', $disponibilite->estLibre(1, '2027-01-14', '2027-01-16'), false);
 
+// Garde : une période à l'envers est une erreur de programmation, pas un bungalow « libre »
+try {
+    $disponibilite->estLibre(1, '2027-01-16', '2027-01-14');
+    $refusee = false;
+} catch (InvalidArgumentException $e) {
+    $refusee = true;
+}
+essai('Période à l\'envers : exception au lieu de « libre »', $refusee, true);
+
 // Contrôle complet par la route : les refus de disponibilité passent par Controle
 essai('Demande valide sur Ylang 14 → 16 janvier : refus « occupé »',
     contient(refusDe($db, demandeType(['id_bungalow' => 1, 'arrivee' => '2027-01-14', 'depart' => '2027-01-16'])), 'occupé'), true);

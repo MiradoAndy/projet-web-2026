@@ -56,9 +56,9 @@ NIVEAU 1 - Disponibilité et validation  (R1, R2, R3, R4)
 ---------------------------------------------------------
 Avant de coder (à faire à la main, à deux):
   ✔ (M+K) Compléter le tableau des 4 chevauchements (10→14/14→16, 10→14/13→15, 10→20/12→13, 10→12/10→12)
-  ☐ (M) Dessiner les deux segments sur papier, déduire la condition à 2 comparaisons
-  ☐ (K) Répondre à la Question 1 dans NOTES.md (condition unique de chevauchement)
-  ☐ (K) Répondre à la Question 2 dans NOTES.md (arrivée le jour d'un départ : exemple réel)
+  ✔ (M) Dessiner les deux segments sur papier, déduire la condition à 2 comparaisons
+  ✔ (K) Répondre à la Question 1 dans NOTES.md (condition unique de chevauchement)
+  ✔ (K) Répondre à la Question 2 dans NOTES.md (arrivée le jour d'un départ : exemple réel)
 
 Mirado - Validation de la demande (R1, R3, R4):
   ✔ (M) Valider un bungalow existant (numéro inexistant = refus)
@@ -86,9 +86,9 @@ Kanty - Disponibilité (R2):
 Route et page (à deux):
   ✔ (M) Écrire la route POST /devis (courte) : lit demande(), appelle Validation, affiche les refus
   ✔ (K) Brancher Disponibilite dans POST /devis (uniquement si la demande est valide)
-  ☐ (M+K) Afficher « demande acceptable » (resultat.reservable = true) ou la liste des refus
+  ✔ (M+K) Afficher « demande acceptable » (resultat.reservable = true) ou la liste des refus
   ✔ (M+K) Renvoyer saisie pour réafficher le formulaire
-  ☐ (M+K) Rappel : R7 et R2 ne sont contrôlés QUE si la demande est valide, et peuvent s'afficher ensemble
+  ✔ (M+K) Rappel : R7 et R2 ne sont contrôlés QUE si la demande est valide, et peuvent s'afficher ensemble
 
 Jeux d'essai niveau 1 (date du jour = 2026-12-18) - à cocher un par un:
   ✔ (M) Ylang 10→13 fév 2027, 2 ad/1 enf : refus capacité
@@ -108,10 +108,10 @@ Jeux d'essai niveau 1 (date du jour = 2026-12-18) - à cocher un par un:
   ✔ (K) Vanille 8→10 mars : accepté (arrivée le jour de la réouverture)
 
 Fin du niveau 1:
-  ☐ (M+K) Relecture croisée : M relit le code de K, K relit le code de M (noter hash relu, remarque, hash de suite)
-  ☐ (M) git tag niveau-1 puis git push --tags (noter le hash dans le journal)
-  ☐ (K) Vérifier que l'étiquette niveau-1 est visible en ligne
-  ☐ (M+K) Commencer à lister les cas limites pour NOTES.md (objectif : au moins 5)
+  ✔ (M+K) Relecture croisée : M relit le code de K, K relit le code de M (noter hash relu, remarque, hash de suite)
+  ✔ (M) git tag niveau-1 puis git push --tags (noter le hash dans le journal)
+  ✔ (K) Vérifier que l'étiquette niveau-1 est visible en ligne
+  ✔ (M+K) Commencer à lister les cas limites pour NOTES.md (objectif : au moins 5)
 
 
 NIVEAU 2 - Tarification  (R5 à R12)
