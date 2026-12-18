@@ -49,8 +49,19 @@ Signatures convenues entre A et B : `Saison::coefficient(string $nuit): int`, `S
 
 ## Réponses aux questions
 
-1. 
-2. 
+### Niveau 1
+
+**Tableau de chevauchement (rempli à la main avant de coder)**
+
+| Période 1 | Période 2 | Chevauchement ? |
+|---|---|---|
+| 10 → 14 janvier | 14 → 16 janvier | Non : la nuit du 14 appartient seulement à la période 2 |
+| 10 → 14 janvier | 13 → 15 janvier | Oui : la nuit du 13 est commune |
+| 10 → 20 janvier | 12 → 13 janvier | Oui : la nuit du 12 est commune |
+| 10 → 12 janvier | 10 → 12 janvier | Oui : les deux nuits sont communes |
+
+1. **Condition unique, deux comparaisons.** Deux séjours (a1 → d1) et (a2 → d2) se chevauchent si `a1 < d2` **et** `a2 < d1`. Sur une droite, deux segments sont disjoints si l'un finit avant que l'autre commence (`d1 <= a2` ou `d2 <= a1`) ; le chevauchement est la négation, donc `a2 < d1` et `a1 < d2`. Les comparaisons sont strictes : un départ le jour J et une arrivée le jour J ne se chevauchent pas (cas 1 du tableau). Dans `Disponibilite`, la requête est `arrivee < :depart AND depart > :arrivee`.
+2. **Arrivée le jour d'un départ.** Le départ se fait le matin et l'arrivée l'après-midi : la dernière nuit du premier client est celle de la veille, le bungalow est libre le soir du jour J. Exemple réel : Rakoto quitte Ylang le 14 janvier au matin, Rasoa arrive le 14 janvier en début d'après-midi. Si on refusait cette arrivée, la gérante laisserait une nuit vide pour rien, comme dans un hôtel qui refuserait d'enchaîner deux clients le même jour.
 
 ## Bogue le plus instructif
 

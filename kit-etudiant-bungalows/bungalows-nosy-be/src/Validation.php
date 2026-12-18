@@ -66,13 +66,14 @@ final class Validation
      */
     public static function erreursOccupants(int $adultes, int $enfants, int $capacite): array
     {
+        // Un nombre négatif est refusé seul : « au moins un adulte » serait un second refus redondant.
+        if ($adultes < 0 || $enfants < 0) {
+            return ['Le nombre d\'adultes et d\'enfants ne peut pas être négatif.'];
+        }
+
         $erreurs = [];
         if ($adultes < 1) {
             $erreurs[] = 'Il faut au moins un adulte.';
-        }
-        if ($adultes < 0 || $enfants < 0) {
-            $erreurs[] = 'Le nombre d\'adultes et d\'enfants ne peut pas être négatif.';
-            return $erreurs;
         }
 
         $places = $adultes + intdiv($enfants + 1, 2);

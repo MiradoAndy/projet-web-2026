@@ -41,6 +41,8 @@ essai('Bungalow inexistant : refus',
     refusDe($db, demandeType(['id_bungalow' => 99])), ['Ce bungalow n\'existe pas.']);
 essai('Nombre d\'enfants négatif : refus',
     contient(refusDe($db, demandeType(['enfants' => -2])), 'négatif'), true);
+essai('Un nombre négatif donne un seul refus (pas de « au moins un adulte » en plus)',
+    refusDe($db, demandeType(['adultes' => -1])), ['Le nombre d\'adultes et d\'enfants ne peut pas être négatif.']);
 essai('Refus de durée, d\'adulte et de capacité ensemble',
     count(refusDe($db, demandeType(['depart' => '2027-03-13', 'adultes' => 0, 'enfants' => 9]))), 3);
 essai('Date du jour invalide : refus',
