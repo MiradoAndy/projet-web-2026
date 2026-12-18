@@ -19,6 +19,12 @@
 | 9 | 18/12 14h09 | 2 | Séjour minimal (R7) branché dans `Controle` | `631189c` | 24 → 27 décembre 2027 : refus (5 nuits) ; 14 → 16 juillet : refus (3 nuits) ; 20 → 23 décembre : accepté | On teste TOUTES les nuits, et la période de Noël traverse le 31 décembre : une nuit du 31 décembre seule est refusée |
 | 10 | 18/12 14h47 | 2 | Tests des saisons, des prix et du séjour minimal | `5cbd67c` | 31 nouveaux essais, exemples A, E et H du devis | Dimanche non majoré, vendredi et samedi majorés, arrondi à 0,5 vérifié avec un petit prix |
 | 11 | 18/12 14h59 | 2 | Relecture : constantes de `Saison` regroupées en tête de classe | `8289b45` | 105 essais réussis | Remarque de Kanty (voir relectures) |
+| 12 | 18/12 15h22 | 3 | Table de décision de l'annulation dans `NOTES.md` | `4a1f2ac` | Valeurs juste sous et sur chaque seuil, hors haute saison et en haute saison | Seuils de haute saison = seuils normaux doublés (14 → 28, 7 → 14, 2 → 4) |
+| 13 | 18/12 15h31 | 3 | Annulation (R13, R14) et route `POST /annuler/@id` | `b935391` | Rakoto : 27 décembre, 3 janvier, 5 janvier ; Vanille 10 → 15 août : 13 juillet, 28 juillet, 6 et 7 août | Seule la nuit d'arrivée décide de la saison ; la suppression est logique (statut `ANNULEE`) |
+| 14 | 18/12 15h57 | 3 | Tests de l'annulation | `d91f726` | 43 essais : paliers, refus (inconnue, déjà annulée, séjour terminé), réservation annulée qui ne bloque plus | Tous réussis au premier lancement |
+| 15 | 18/12 16h11 | Bonus | Bonus B : déclencheurs `BEFORE INSERT` et `BEFORE UPDATE`, questions 5 et bonus | `8a4b5c0` | `php bonus-declencheur.php` : le second `INSERT` est refusé avec `CHEVAUCHEMENT` | La démonstration d'origine se trompait : un séjour de remplacement chevauchait un autre `INSERT`, corrigé |
+| 16 | 18/12 16h15 | 3 | Relecture : format des montants factorisé dans `Argent::formater` | `1d916f5` | 177 essais réussis | Remarque de Kanty (voir relectures) |
+| 17 | 18/12 16h21 | 3 | Captures d'écran : un devis et un refus | `6468d35` | Faly 8 → 13 février (acompte 259 000 Ar) et Ylang 2 adultes + 1 enfant (capacité) | Pages enregistrées avec `curl` puis photographiées avec Edge sans fenêtre |
 
 ## Relectures croisées
 
@@ -28,12 +34,12 @@
 |---|---|---|---|
 | 1 | `ca49436` | `Disponibilite` accepte une période à l'envers (départ avant l'arrivée) et la déclare « libre » : lever une exception | `1c8f1b3` |
 | 2 | `09e761c` | `taxe` et `acompte` de `Devis` ne lisent pas la base : en faire des méthodes statiques, comme `Remises::choisir`, pour les tester sans créer un `Devis` | `5d28377` |
-| 3 | | | |
+| 3 | `06834cb` | Le test « transaction fermée » utilise `PDO::inTransaction()`, qui ne voit pas un `BEGIN IMMEDIATE` envoyé avec `exec()` : il réussit toujours. Détecter vraiment une transaction ouverte | `0a7405e` |
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
 | 1 | `niveau-1` | `1c8f1b3` |
-| 2 | `niveau-2` | |
-| 3 | `niveau-3` | |
+| 2 | `niveau-2` (posée par Kanty) | |
+| 3 | `niveau-3` | `0a7405e` |
