@@ -1,0 +1,313 @@
+TODO - TP Flight PHP : Bungalows de Nosy Be
+
+Binôme : Mirado (A) et Kanty (B)  -  ANDRIAVONONA Kanty Elnathan
+Légende : ☐ à faire   ✔ fait   (M) = Mirado   (K) = Kanty   (M+K) = à deux
+Règle : 1 commit par tâche (message court en français), push après chaque commit,
+        hash noté dans SON journal. Date du jour simulée des essais : 2026-12-18.
+
+Répartition : Mirado = personne A du TP, Kanty = personne B du TP.
+Charge équilibrée : chacun ~ 1/2 du code, 1/2 des questions, 1 bonus, 1 livrable de fin.
+
+
+PHASE 0 - Préparation (avant de coder)
+--------------------------------------
+Mise en place du dépôt:
+  ✔ (M) Créer le dépôt PUBLIC vide (GitHub ou GitLab.com), sans README ni fichier d'init
+  ☐ (M) Ajouter Kanty comme collaborateur avec droit d'écriture
+  ✔ (M) Dans le dossier du projet : git init, git add ., commit "Projet de départ"
+  ✔ (M) git remote add origin <adresse>, puis git push -u origin main
+  ☐ (K) git clone du dépôt, vérifier qu'il pousse avec SON compte
+  ✔ (K) Vérifier que le dépôt s'ouvre en navigation privée (sans connexion)
+  ✔ (M+K) Vérifier que .gitignore exclut vendor/ et data/*.sqlite (déjà fourni)
+
+Installation et premier lancement (chacun sur sa machine):
+  ✔ (M) composer install, puis php -S localhost:8000 -t public, page visible
+  ☐ (K) composer install, puis php -S localhost:8000 -t public, page visible
+  ✔ (M+K) Vérifier que l'extension pdo_sqlite est active (php -m)
+
+Journaux et notes:
+  ☐ (M) Copier journal/modele-journal.md en journal/journal-ETU<numéro Mirado>.md
+  ☐ (M) Copier journal/modele-journal-ia.md en journal/journal-ia-ETU<numéro Mirado>.md
+  ☐ (K) Copier journal/modele-journal.md en journal/journal-ETU<numéro Kanty>.md
+  ☐ (K) Copier journal/modele-journal-ia.md en journal/journal-ia-ETU<numéro Kanty>.md
+  ☐ (M) NOTES.md : remplir l'en-tête (noms, groupe) et la répartition du travail
+  ☐ (M+K) Se mettre d'accord sur l'architecture et les NOMS DES MÉTHODES (voir ci-dessous)
+  ☐ (M+K) Décider qui crée quel fichier pour éviter les conflits Git (1 classe = 1 auteur)
+
+Architecture proposée (à valider ensemble, à noter dans NOTES.md):
+  - src/Argent.php         arrondis entiers (intdiv), helpers de pourcentage      (K)
+  - src/Validation.php     R1, R3, R4 : liste d'erreurs                            (M)
+  - src/Disponibilite.php  R2 : requête SQL de chevauchement + fermetures          (K)
+  - src/Saison.php         R5 coefficient, R7 séjour minimal, haute saison         (M)
+  - src/Tarif.php          R6 prix d'une nuit, sous-total, détail                  (M)
+  - src/Remises.php        R8, R9, R10                                             (K)
+  - src/Devis.php          assemble : taxe R11, acompte R12, total                 (K)
+  - src/Reservations.php   R15 : transaction BEGIN IMMEDIATE + insertion           (K)
+  - src/Annulation.php     R13, R14 : pénalité, remboursement, reste dû            (M)
+  ☐ (M+K) Convenir des signatures AVANT le niveau 2 (B dépend du prix des nuits de A) :
+          ex. Tarif::detailNuits(prixBase, arrivee, depart): array  [[nuit, prix], ...]
+              Saison::coefficient(nuit): int   (100/120/150)
+              Saison::estHaute(nuit): bool
+              Saison::sejourMinimal(arrivee, depart): int
+  ☐ (M+K) Convenir du format de Validation : tableau de textes d'erreurs, [] si OK
+
+
+NIVEAU 1 - Disponibilité et validation  (R1, R2, R3, R4)
+---------------------------------------------------------
+Avant de coder (à faire à la main, à deux):
+  ☐ (M+K) Compléter le tableau des 4 chevauchements (10→14/14→16, 10→14/13→15, 10→20/12→13, 10→12/10→12)
+  ☐ (M) Dessiner les deux segments sur papier, déduire la condition à 2 comparaisons
+  ☐ (K) Répondre à la Question 1 dans NOTES.md (condition unique de chevauchement)
+  ☐ (K) Répondre à la Question 2 dans NOTES.md (arrivée le jour d'un départ : exemple réel)
+
+Mirado - Validation de la demande (R1, R3, R4):
+  ☐ (M) Valider un bungalow existant (numéro inexistant = refus)
+  ☐ (M) R1 : dates réelles au format AAAA-MM-JJ via Dates::lire (refuser 2027-2-5 et 30 février)
+  ☐ (M) R1 : arrivée pas dans le passé (arrivée = jour même permise), date du jour en PARAMÈTRE
+  ☐ (M) R1 : départ strictement après l'arrivée
+  ☐ (M) Si une date est invalide : afficher SEUL ce refus
+  ☐ (M) R4 : durée de 30 nuits maximum
+  ☐ (M) R4 : au moins un adulte
+  ☐ (M) R3 : adultes + ceil(enfants/2) <= capacité ; refuser les nombres négatifs
+  ☐ (M) Cumuler les refus durée + adulte + capacité quand ils se produisent ensemble
+  ☐ (M) Ne jamais appeler Dates::nuits avant R1 et R4 (risque de boucle infinie sur date folle)
+  ☐ (M) Valider/normaliser le champ « date du jour » (si invalide : refus ou date réelle)
+  ☐ (M) Commit + hash dans journal-ETU (M)
+
+Kanty - Disponibilité (R2):
+  ☐ (K) Requête SQL qui COMPTE les conflits : arrivee < :depart AND depart > :arrivee
+  ☐ (K) Filtrer statut = 'CONFIRMEE' (une réservation ANNULEE ne bloque pas)
+  ☐ (K) Paramètres liés (requêtes préparées), AUCUNE boucle PHP sur les réservations
+  ☐ (K) Ajouter la table fermeture avec les mêmes bornes (debut < :depart AND fin > :arrivee)
+  ☐ (K) Paramètre optionnel « ignorer la réservation n° X » (pour modifier un séjour)
+  ☐ (K) Message de refus clair (occupé / fermeture)
+  ☐ (K) Commit + hash dans journal-ETU (K)
+
+Route et page (à deux):
+  ☐ (M) Écrire la route POST /devis (courte) : lit demande(), appelle Validation, affiche les refus
+  ☐ (K) Brancher Disponibilite dans POST /devis (uniquement si la demande est valide)
+  ☐ (M+K) Afficher « demande acceptable » (resultat.reservable = true) ou la liste des refus
+  ☐ (M+K) Renvoyer saisie pour réafficher le formulaire
+  ☐ (M+K) Rappel : R7 et R2 ne sont contrôlés QUE si la demande est valide, et peuvent s'afficher ensemble
+
+Jeux d'essai niveau 1 (date du jour = 2026-12-18) - à cocher un par un:
+  ☐ (M) Ylang 10→13 fév 2027, 2 ad/1 enf : refus capacité
+  ☐ (M) Vanille 10→13 fév, 2/4 : accepté
+  ☐ (M) Vanille 10→13 fév, 2/5 : refus capacité
+  ☐ (M) Vanille 10→13 fév, 0/1 : refus « au moins un adulte »
+  ☐ (M) Vanille 30 fév→4 mars 2027 : refus date invalide (tester avec curl)
+  ☐ (M) Vanille 10→10 fév : refus départ pas après arrivée
+  ☐ (M) Vanille 10 fév→13 mars : refus plus de 30 nuits
+  ☐ (M) Ylang 10→12 déc 2026 : refus arrivée dans le passé
+  ☐ (K) Ylang 14→16 janv 2027 : refus occupé (Rasoa)
+  ☐ (K) Ylang 13→15 janv : refus occupé (une nuit en commun)
+  ☐ (K) Ylang 12→16 janv : refus occupé
+  ☐ (K) Ylang 16→18 janv : accepté (arrivée le jour d'un départ)
+  ☐ (K) Vanille 2→4 mars 2027 : refus occupé (fermeture)
+  ☐ (K) Vanille 27 fév→1er mars : accepté (départ le jour de la fermeture)
+  ☐ (K) Vanille 8→10 mars : accepté (arrivée le jour de la réouverture)
+
+Fin du niveau 1:
+  ☐ (M+K) Relecture croisée : M relit le code de K, K relit le code de M (noter hash relu, remarque, hash de suite)
+  ☐ (M) git tag niveau-1 puis git push --tags (noter le hash dans le journal)
+  ☐ (K) Vérifier que l'étiquette niveau-1 est visible en ligne
+  ☐ (M+K) Commencer à lister les cas limites pour NOTES.md (objectif : au moins 5)
+
+
+NIVEAU 2 - Tarification  (R5 à R12)
+-----------------------------------
+Avant de coder:
+  ☐ (M+K) Écrire sur une feuille l'ordre de calcul :
+          nuits → prix de chaque nuit → sous-total → remises (durée, fidélité sauf haute saison)
+          → la plus forte → net → taxe → total → acompte
+  ☐ (M+K) Figer les signatures entre Saison/Tarif (M) et Remises/Devis (K)
+  ☐ (M+K) Utiliser UNIQUEMENT des entiers (aucun float), arrondi = intdiv(valeur*pct + moitié, diviseur)
+
+Mirado - Saisons, week-end, séjour minimal (R5, R6, R7):
+  ☐ (M) R5 : coefficient de la nuit : haute 150 (15 juil→15 sept, 15 déc→5 janv), moyenne 120
+          (1er mai→14 juil, 16 sept→30 nov), basse 100 (le reste). Bornes incluses, test sur MM-JJ
+  ☐ (M) R5 : attention haute saison de fin d'année = « OU », pas « ET » (déc >= 15 OU janv <= 5)
+  ☐ (M) R6 : nuits du vendredi et du samedi majorées de 20 % (format 'N' = 5 ou 6)
+  ☐ (M) R6 : prix d'une nuit = base * saison% * weekend% / 10 000, arrondi 0,5 vers le haut
+  ☐ (M) Produire le détail nuit par nuit [[nuit, prix], ...] et le sous-total
+  ☐ (M) R7 : séjour minimal 5 nuits si une nuit entre le 24 déc et le 1er janvier inclus
+  ☐ (M) R7 : sinon 3 nuits si au moins UNE nuit de haute saison (tester TOUTES les nuits)
+  ☐ (M) R7 : sinon 1 nuit ; l'exigence la plus forte s'applique
+  ☐ (M) Brancher R7 dans POST /devis (contrôlé seulement si la demande est valide)
+  ☐ (M) Vérifier : Vanille jeudi 4 fév 2027 = 180 000 ; vendredi 5 fév = 216 000 ; vendredi 16 juil 2027 = 324 000
+  ☐ (M) Séjour minimal : 24→27 déc 2027 refus (5 nuits) ; 14→16 juil 2027 refus (3 nuits) ; 20→23 déc 2027 accepté
+  ☐ (M) Commit par tâche + hash dans journal-ETU (M)
+
+Kanty - Remises, taxe, acompte (R8 à R12):
+  ☐ (K) R8 : remise de durée 10 % à partir de 7 nuits, 15 % à partir de 14 nuits
+  ☐ (K) R9 : compter les séjours terminés en SQL (CONFIRMEE, depart <= date du jour, courriel
+          normalisé : LOWER(TRIM(email)) + trim/minuscule côté PHP)
+  ☐ (K) R9 : fidélité 5 % (>= 2 séjours) ou 8 % (>= 5) ; NON APPLICABLE si une nuit est de haute saison
+  ☐ (K) R10 : garder la plus forte remise, égalité de pourcentage = remise de durée retenue
+  ☐ (K) R10 : montant de remise = intdiv(sous_total * pct + 50, 100), arrondi 0,5 vers le haut
+  ☐ (K) Pourcentages en constantes nommées (ne pas les écrire en dur à deux endroits)
+  ☐ (K) R11 : taxe = 2 000 Ar * adultes * min(nuits, 7) ; enfants exonérés ; jamais remisée
+  ☐ (K) R12 : acompte = 30 % du NET arrondi au millier supérieur, plafonné au net
+  ☐ (K) R12 : si arrivée dans moins de 7 jours (écart date du jour → arrivée < 7) : net entier
+  ☐ (K) Assembler Devis : nuits, sous-total, remise (type + %), net, taxe, total, acompte, détail
+  ☐ (K) Format de sortie : lignes = [[libellé, valeur]], montants en INT (affichés « Ar »),
+          nombre de nuits et pourcentages en TEXTE sinon la page affiche « 7 Ar »
+  ☐ (K) Brancher le devis dans POST /devis après les contrôles du niveau 1 et R7
+  ☐ (K) Commit par tâche + hash dans journal-ETU (K)
+
+Jeux d'essai niveau 2 (date du jour 2026-12-18 sauf G) - Tableau de l'énoncé:
+  ☐ (M) A  : Vanille 4→7 fév 2027, inconnu : 612 000 / aucune / 612 000 / taxe 12 000 / acompte 184 000
+  ☐ (K) B  : Vanille 8→15 fév, inconnu : 1 332 000 / durée 10 % 133 200 / net 1 198 800 / 28 000 / 360 000
+  ☐ (K) C  : idem B avec faly@exemple.mg (la durée 10 % l'emporte sur la fidélité 8 %)
+  ☐ (K) D  : Vanille 8→13 fév, faly, 3 adultes + 1 enfant : 936 000 / fidélité 8 % 74 880 / 861 120 / 30 000 / 259 000
+  ☐ (K) D2 : Vanille 8→13 fév, rakoto : fidélité 5 % 46 800 / net 889 200 / 20 000 / 267 000
+  ☐ (M) E  : Vanille 13→18 juil 2027, faly : 1 350 000 / aucune (haute saison) / taxe 20 000 / acompte 405 000
+  ☐ (K) F  : Baobab 1er→15 mars 2027, inconnu : 3 700 000 / durée 15 % 555 000 / net 3 145 000 / 28 000 / 944 000
+  ☐ (K) G  : Baobab 1er→11 mars, inconnu, date du jour 2027-02-26 : net entier 2 340 000 exigé
+  ☐ (M) H  : Vanille 28 déc 2027→3 janv 2028, 2 adultes + 2 enfants : 1 728 000 / taxe 24 000 / acompte 519 000
+
+Questions niveau 2:
+  ☐ (M) Question 3 dans NOTES.md : « non cumulable » (R10) vs « non applicable » (R9)
+  ☐ (K) Question 4 dans NOTES.md : pourquoi 28 000 Ar de taxe pour 14 nuits (exemple F)
+
+Fin du niveau 2:
+  ☐ (M+K) Relecture croisée du code de l'autre (noter hash relu + remarque + hash de suite)
+  ☐ (K) git tag niveau-2 puis git push --tags (noter le hash dans le journal)
+  ☐ (M+K) Compléter les cas limites de NOTES.md (R7 sur plusieurs nuits, égalité de remises, etc.)
+
+
+NIVEAU 3 - Annulation et réservation sûre  (R9, R13, R14, R15)
+--------------------------------------------------------------
+Avant de coder:
+  ☐ (M) NOTES.md : construire la TABLE DE DÉCISION de l'annulation (une ligne par palier, 2 saisons)
+          hors haute saison : >=14 → 0 % | 7-13 → 30 % | 2-6 → 70 % | 0-1 ou dépassée → 100 %
+          haute saison      : >=28 → 0 % | 14-27 → 30 % | 4-13 → 70 % | 0-3 ou dépassée → 100 %
+  ☐ (M) Choisir les cas de test à partir de la table (valeurs juste sous / sur chaque seuil)
+
+Mirado - Annulation (R13, R14):
+  ☐ (M) Route POST /annuler/@id (courte, la logique dans Annulation.php)
+  ☐ (M) Refus : réservation inconnue
+  ☐ (M) Refus : réservation déjà annulée
+  ☐ (M) Refus : date d'annulation égale ou postérieure au départ (séjour terminé)
+  ☐ (M) Jours avant l'arrivée = Dates::ecartJours(annulation, arrivée) ; négatif = arrivée dépassée → 100 %
+  ☐ (M) R14 : haute saison = coefficient 150 de la NUIT D'ARRIVÉE seulement (pas le reste du séjour)
+  ☐ (M) R13 : pénalité = pourcentage du NET, intdiv(net * pct + 50, 100)
+  ☐ (M) R13 : remboursement = max(0, versé - pénalité) ; reste dû = max(0, pénalité - versé)
+  ☐ (M) Suppression LOGIQUE : statut = 'ANNULEE', enregistrer penalite, remboursement, annulee_le
+  ☐ (M) Afficher le message (pénalité, remboursement, reste dû) via la variable message de la page
+  ☐ (M) Vérifier qu'une réservation annulée ne bloque plus le bungalow
+  ☐ (M) Commit par tâche + hash dans journal-ETU (M)
+
+Kanty - Réservation sûre (R9, R15) :
+  ☐ (K) Route POST /reserver (courte) : refait TOUS les contrôles + le devis (ne pas faire confiance au formulaire)
+  ☐ (K) Méthode de réservation : BEGIN IMMEDIATE (exec, pas beginTransaction qui est différé)
+  ☐ (K) Dans la transaction : vérifier la disponibilité PUIS insérer
+  ☐ (K) try/finally : COMMIT en cas de succès, ROLLBACK dans TOUS les autres cas (même exception)
+  ☐ (K) Enregistrer net, taxe et acompte (acompte = verse), cree_le = date du jour (paramètre)
+  ☐ (K) Enregistrer le courriel normalisé (minuscule, sans espaces)
+  ☐ (K) Message de confirmation ou d'erreur (occupé, etc.)
+  ☐ (K) R9 : vérifier qu'un séjour ANNULÉ ou FUTUR ne compte pas dans les séjours terminés
+  ☐ (K) Commit par tâche + hash dans journal-ETU (K)
+
+concurrence.php (preuve de concurrence):
+  ☐ (K) Ouvrir DEUX connexions SQLite sur le même fichier
+  ☐ (K) (a) Sans verrou : vérification puis insertion → la double réservation PASSE (démonstration du bug)
+  ☐ (K) (b) Avec la méthode protégée : la seconde demande est refusée tant que la première est en cours
+  ☐ (K) Régler le délai d'attente (PDO::ATTR_TIMEOUT / busy_timeout) court pour voir le refus immédiat
+  ☐ (M) Relire et exécuter concurrence.php, vérifier la sortie
+  ☐ (M+K) Question 7 : dessiner la séquence qui produit la double réservation, expliquer BEGIN IMMEDIATE
+
+Jeux d'essai annulation (repartir d'une base neuve à chaque fois : supprimer data/bungalows.sqlite):
+  ☐ (M) Rakoto (Ylang 10→14 janv 2027, net 456 000, versé 137 000), annulation 27 déc 2026 : 14 j → pénalité 0, remb. 137 000, reste 0
+  ☐ (M) idem, 3 janv 2027 : 7 j → 30 % = 136 800, remb. 200, reste 0
+  ☐ (M) idem, 5 janv 2027 : 5 j → 70 % = 319 200, remb. 0, reste dû 182 200
+  ☐ (M) Haute saison : créer Vanille 10→15 août 2027, client inconnu (net 1 458 000, taxe 20 000, acompte 438 000)
+  ☐ (M) annulation 13 juil 2027 : 28 j → 0, remb. 438 000, reste 0
+  ☐ (M) annulation 28 juil 2027 : 13 j → 70 % = 1 020 600, remb. 0, reste 582 600
+  ☐ (M) annulation 6 août 2027 : 4 j → 70 % = 1 020 600, reste 582 600
+  ☐ (M) annulation 7 août 2027 : 3 j → 100 % = 1 458 000, reste 1 020 000
+  ☐ (M) Annuler une réservation déjà annulée : refus
+  ☐ (M) Annuler à la date du départ ou après : refus
+  ☐ (K) Après annulation, recréer la MÊME réservation : accepté
+  ☐ (K) Réserver deux fois de suite le même séjour : le second est refusé (bungalow occupé)
+  ☐ (K) Séjours terminés (R9) : séjour annulé ou futur non compté
+
+Questions niveau 3:
+  ☐ (M) Question 5 : pourquoi arrivée 14 juil (30 %) vs 15 juil (70 %), annulées 13 jours avant
+  ☐ (K) Question 6 : pourquoi un DELETE serait une erreur (citer 2 informations perdues)
+  ☐ (M+K) Question 7 : séquence de la double réservation et rôle de BEGIN IMMEDIATE (voir plus haut)
+
+Fin du niveau 3:
+  ☐ (M+K) Relecture croisée du code de l'autre (noter hash relu + remarque + hash de suite)
+  ☐ (M) git tag niveau-3 puis git push --tags (noter le hash dans le journal)
+
+
+BONUS (un chacun)
+-----------------
+Bonus A - Prochaine arrivée libre (K):
+  ☐ (K) Fonction : (bungalow, nombre de nuits, date de début de recherche) → première date d'arrivée libre
+  ☐ (K) Horizon d'un an maximum, sinon résultat « aucune »
+  ☐ (K) Réutiliser Disponibilite (réservations + fermetures)
+  ☐ (K) L'ajouter à la page (formulaire + affichage du résultat)
+  ☐ (K) Commit + hash dans journal-ETU (K)
+
+Bonus B - La base se défend elle-même (M):
+  ☐ (M) Fichier bonus-declencheur.sql : TRIGGER BEFORE INSERT ON reservation, WHEN NEW.statut='CONFIRMEE',
+          RAISE(ABORT, 'CHEVAUCHEMENT') si EXISTS un chevauchement (même bungalow, CONFIRMEE)
+  ☐ (M) Penser aussi au BEFORE UPDATE (réactivation d'une réservation)
+  ☐ (M) Montrer avec deux INSERT directs : le premier passe, le second est refusé avec CHEVAUCHEMENT
+  ☐ (M) Question bonus (NOTES.md) : le déclencheur rend-il BEGIN IMMEDIATE inutile ? Argumenter
+          (pistes : le déclencheur couvre le chevauchement mais pas les fermetures, ni le calcul du devis fait
+           avant, ni des messages d'erreur clairs ; défense en profondeur, pas remplacement)
+  ☐ (M) Commit + hash dans journal-ETU (M)
+
+
+LIVRABLES FINAUX
+----------------
+NOTES.md (à compléter ensemble):
+  ☐ (M) En-tête (binôme, groupe) et tableau de répartition du travail
+  ☐ (M) Architecture : une ligne par classe de src/
+  ☐ (K) Au moins 5 cas limites (exigence, cas, décision, comment vérifié)
+          idées : arrivée = départ d'une autre résa ; fermeture ; 30 nuits pile ; acompte plafonné au net ;
+                  arrivée à exactement 7 jours ; haute saison en une seule nuit ; courriel avec espaces/majuscules ;
+                  égalité de remises ; séjour qui chevauche Noël ; annulation le jour de l'arrivée
+  ☐ (M) Table de décision de l'annulation (voir niveau 3)
+  ☐ (K) Réponses aux questions 1, 2, 4, 6 et question bonus (voir attribution ci-dessus)
+  ☐ (M) Réponses aux questions 3, 5 (+ 7 à deux)
+  ☐ (M+K) Un bogue instructif (5 lignes : symptôme, cause, correction)
+
+Captures d'écran de la page (dossier à créer, ex. captures/):
+  ☐ (M) Capture d'un devis
+  ☐ (M) Capture d'un refus
+  ☐ (K) Capture d'une réservation
+  ☐ (K) Capture d'une annulation
+
+Journaux (individuels, dans le dépôt public):
+  ☐ (M) journal-ETU<n> à jour : date/heure, niveau, tâche, hash (commits de Mirado uniquement), jeu d'essai
+  ☐ (K) journal-ETU<n> à jour : idem pour Kanty
+  ☐ (M) Relectures croisées et étiquettes de fin de niveau remplies dans le journal de Mirado
+  ☐ (K) Relectures croisées et étiquettes de fin de niveau remplies dans le journal de Kanty
+  ☐ (M) journal-ia-ETU<n> : TOUT usage de l'IA déclaré (outil, demande, gardée/modifiée/rejetée, vérification, hash)
+  ☐ (K) journal-ia-ETU<n> : idem ; si aucune IA utilisée, l'écrire en une phrase
+  ☐ (M) Bilan personnel IA (cas où l'IA s'est trompée, chose comprise, règle expliquée sans l'IA) + déclaration cochée
+  ☐ (K) Bilan personnel IA + déclaration cochée
+
+Vérification finale avant la clôture (seuls les commits POUSSÉS comptent):
+  ☐ (M+K) git status propre, git log : chaque tâche a son commit, git push --tags fait
+  ☐ (M+K) Repartir d'une base neuve (supprimer data/bungalows.sqlite) et rejouer tous les jeux d'essai
+  ☐ (M+K) Aucun mot de passe, clé ou donnée personnelle réelle dans le dépôt public
+  ☐ (M+K) Aucun date() caché dans les règles ; aucun float dans les calculs d'argent
+  ☐ (M+K) Le dépôt s'ouvre en navigation privée ; il contient : code, concurrence.php, journaux x2 par personne,
+          NOTES.md complet, captures d'écran
+  ☐ (M+K) Chacun sait expliquer ET modifier TOUT le code en séance (entraînez-vous sur le code de l'autre)
+  ☐ (M) Envoyer l'adresse du dépôt public à l'enseignant
+
+
+RÉCAPITULATIF DE LA CHARGE
+--------------------------
+Mirado (A) : Validation (R1, R3, R4) · Saisons/week-end/séjour minimal (R5 à R7) · Annulation (R13, R14)
+             · Bonus B (déclencheur) · table de décision · questions 3, 5 · captures devis/refus
+Kanty (B)  : Disponibilité (R2) · Remises/taxe/acompte (R8 à R12) · Réservation sûre (R9, R15)
+             · concurrence.php · Bonus A (prochaine arrivée libre) · cas limites · questions 1, 2, 4, 6
+             · captures réservation/annulation
+À deux     : architecture, signatures, relectures croisées, question 7, bogue instructif, vérification finale
