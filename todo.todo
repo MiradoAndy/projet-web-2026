@@ -179,10 +179,10 @@ Fin du niveau 2:
 NIVEAU 3 - Annulation et réservation sûre  (R9, R13, R14, R15)
 --------------------------------------------------------------
 Avant de coder:
-  ☐ (M) NOTES.md : construire la TABLE DE DÉCISION de l'annulation (une ligne par palier, 2 saisons)
+  ✔ (M) NOTES.md : construire la TABLE DE DÉCISION de l'annulation (une ligne par palier, 2 saisons)
           hors haute saison : >=14 → 0 % | 7-13 → 30 % | 2-6 → 70 % | 0-1 ou dépassée → 100 %
           haute saison      : >=28 → 0 % | 14-27 → 30 % | 4-13 → 70 % | 0-3 ou dépassée → 100 %
-  ☐ (M) Choisir les cas de test à partir de la table (valeurs juste sous / sur chaque seuil)
+  ✔ (M) Choisir les cas de test à partir de la table (valeurs juste sous / sur chaque seuil)
 
 Mirado - Annulation (R13, R14):
   ☐ (M) Route POST /annuler/@id (courte, la logique dans Annulation.php)
