@@ -91,6 +91,20 @@ Ensuite : `remboursement = max(0, versé - pénalité)` et `reste dû = max(0, p
 3. **« Non cumulable » (R10) et « non applicable » (R9).** Une remise *non applicable* n'existe pas pour ce séjour : en haute saison, la fidélité vaut 0 %, quel que soit le nombre de séjours terminés (exemple E : Faly a 5 séjours mais ne reçoit rien). Une remise *non cumulable* existe, mais elle est écartée parce qu'une autre est plus forte : dans l'exemple C, Faly a droit à 8 % de fidélité et à 10 % de longue durée, on garde seulement les 10 %. Dans le code : `Remises::pourcentageFidelite` renvoie 0 en haute saison (non applicable), puis `Remises::choisir` compare les pourcentages restants (non-cumul).
 4. **Taxe de 28 000 Ar pour 14 nuits (exemple F).** La taxe est comptée sur les 7 premières nuits seulement (R11) : 2 000 Ar x 2 adultes x 7 nuits = 28 000 Ar. Les nuits 8 à 14 ne sont pas taxées. Dans `Devis::taxe`, c'est `min($nuits, 7)` qui plafonne le nombre de nuits. La taxe ne dépend ni de la remise, ni du prix des nuits, et elle se paie sur place : elle n'entre pas dans le calcul de l'acompte.
 
+### Niveau 3
+
+6. **Pourquoi pas de `DELETE` pour une annulation.** Supprimer la ligne ferait perdre à la gérante : (1) la **pénalité et le remboursement** calculés, donc l'argent qu'elle doit encore réclamer (reste dû) ou rendre ; (2) la **trace du client et de la date d'annulation** : elle ne saurait plus qu'une annulation tardive a eu lieu, ni combien de séjours le client a annulés. Elle perdrait aussi l'historique du bungalow (il a été réservé puis libéré). Avec le statut `ANNULEE`, la ligne reste, ne bloque plus le bungalow (la requête filtre sur `CONFIRMEE`) et ne compte pas comme séjour terminé (R9).
+7. **Double réservation et `BEGIN IMMEDIATE`.** Sans verrou, la séquence est :
+
+   ```
+   Client A : vérifie  -> bungalow libre
+   Client B : vérifie  -> bungalow libre        (A n'a encore rien écrit)
+   Client A : insère   -> réservation de A
+   Client B : insère   -> réservation de B     (sa vérification date d'avant)
+   ```
+
+   Résultat : deux réservations `CONFIRMEE` sur les mêmes nuits (`concurrence.php`, partie a). Avec `BEGIN IMMEDIATE`, la transaction prend le verrou d'écriture **dès le début**, avant la vérification : A vérifie et insère en détenant le verrou, et B ne peut même pas commencer sa propre transaction tant que A n'a pas fait `COMMIT` (il reçoit « database is locked »). Quand B réessaie, il voit la réservation de A et se voit refuser le bungalow (partie b). La vérification et l'insertion forment ainsi une seule opération indivisible. `BEGIN` seul (mode différé) ne suffirait pas : le verrou ne serait pris qu'à l'écriture, après la vérification.
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.

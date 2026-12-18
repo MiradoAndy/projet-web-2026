@@ -210,12 +210,12 @@ Kanty - Réservation sûre (R9, R15) :
   ☐ (K) Commit par tâche + hash dans journal-ETU (K)
 
 concurrence.php (preuve de concurrence):
-  ☐ (K) Ouvrir DEUX connexions SQLite sur le même fichier
-  ☐ (K) (a) Sans verrou : vérification puis insertion → la double réservation PASSE (démonstration du bug)
-  ☐ (K) (b) Avec la méthode protégée : la seconde demande est refusée tant que la première est en cours
-  ☐ (K) Régler le délai d'attente (PDO::ATTR_TIMEOUT / busy_timeout) court pour voir le refus immédiat
-  ☐ (M) Relire et exécuter concurrence.php, vérifier la sortie
-  ☐ (M+K) Question 7 : dessiner la séquence qui produit la double réservation, expliquer BEGIN IMMEDIATE
+  ✔ (K) Ouvrir DEUX connexions SQLite sur le même fichier
+  ✔ (K) (a) Sans verrou : vérification puis insertion → la double réservation PASSE (démonstration du bug)
+  ✔ (K) (b) Avec la méthode protégée : la seconde demande est refusée tant que la première est en cours
+  ✔ (K) Régler le délai d'attente (PDO::ATTR_TIMEOUT / busy_timeout) court pour voir le refus immédiat
+  ✔ (M) Relire et exécuter concurrence.php, vérifier la sortie
+  ✔ (M+K) Question 7 : dessiner la séquence qui produit la double réservation, expliquer BEGIN IMMEDIATE
 
 Jeux d'essai annulation (repartir d'une base neuve à chaque fois : supprimer data/bungalows.sqlite):
   ☐ (M) Rakoto (Ylang 10→14 janv 2027, net 456 000, versé 137 000), annulation 27 déc 2026 : 14 j → pénalité 0, remb. 137 000, reste 0
@@ -234,8 +234,8 @@ Jeux d'essai annulation (repartir d'une base neuve à chaque fois : supprimer da
 
 Questions niveau 3:
   ☐ (M) Question 5 : pourquoi arrivée 14 juil (30 %) vs 15 juil (70 %), annulées 13 jours avant
-  ☐ (K) Question 6 : pourquoi un DELETE serait une erreur (citer 2 informations perdues)
-  ☐ (M+K) Question 7 : séquence de la double réservation et rôle de BEGIN IMMEDIATE (voir plus haut)
+  ✔ (K) Question 6 : pourquoi un DELETE serait une erreur (citer 2 informations perdues)
+  ✔ (M+K) Question 7 : séquence de la double réservation et rôle de BEGIN IMMEDIATE (voir plus haut)
 
 Fin du niveau 3:
   ☐ (M+K) Relecture croisée du code de l'autre (noter hash relu + remarque + hash de suite)
