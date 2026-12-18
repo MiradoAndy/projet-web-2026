@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Controle;
+use Bungalows\Devis;
 
 // Fuseau de l'hôtel : la « vraie » date du jour (quand aucune simulation n'est demandée) est celle de Nosy Be.
 date_default_timezone_set('Indian/Antananarivo');
@@ -62,15 +63,28 @@ function refuser(array $demande, array $erreurs): void
     page(['saisie' => $demande, 'resultat' => ['erreurs' => $erreurs, 'reservable' => false]]);
 }
 
-// Devis : contrôle de la demande, puis refus ou « demande acceptable ».
+// Devis : contrôle de la demande, puis refus ou devis complet.
 Flight::route('POST /devis', function () {
+    $db = Base::ouvrir();
     $demande = demande();
-    $erreurs = Controle::erreurs(Base::ouvrir(), $demande, jourDuFormulaire());
+    $jour = jourDuFormulaire();
+
+    $erreurs = Controle::erreurs($db, $demande, $jour);
     if ($erreurs !== []) {
         refuser($demande, $erreurs);
         return;
     }
-    page(['saisie' => $demande, 'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.']]);
+
+    $devis = (new Devis($db))->calculer(Controle::bungalow($db, $demande['id_bungalow']), $demande, $jour);
+    page([
+        'saisie' => $demande,
+        'resultat' => [
+            'erreurs' => [],
+            'lignes' => Devis::lignes($devis),
+            'detail' => $devis['detail'],
+            'reservable' => false, // passe à true quand POST /reserver existe (niveau 3)
+        ],
+    ]);
 });
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
