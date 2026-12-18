@@ -195,7 +195,7 @@ Mirado - Annulation (R13, R14):
   ✔ (M) R13 : remboursement = max(0, versé - pénalité) ; reste dû = max(0, pénalité - versé)
   ✔ (M) Suppression LOGIQUE : statut = 'ANNULEE', enregistrer penalite, remboursement, annulee_le
   ✔ (M) Afficher le message (pénalité, remboursement, reste dû) via la variable message de la page
-  ☐ (M) Vérifier qu'une réservation annulée ne bloque plus le bungalow
+  ✔ (M) Vérifier qu'une réservation annulée ne bloque plus le bungalow
   ☐ (M) Commit par tâche + hash dans journal-ETU (M)
 
 Kanty - Réservation sûre (R9, R15) :
@@ -218,16 +218,16 @@ concurrence.php (preuve de concurrence):
   ✔ (M+K) Question 7 : dessiner la séquence qui produit la double réservation, expliquer BEGIN IMMEDIATE
 
 Jeux d'essai annulation (repartir d'une base neuve à chaque fois : supprimer data/bungalows.sqlite):
-  ☐ (M) Rakoto (Ylang 10→14 janv 2027, net 456 000, versé 137 000), annulation 27 déc 2026 : 14 j → pénalité 0, remb. 137 000, reste 0
-  ☐ (M) idem, 3 janv 2027 : 7 j → 30 % = 136 800, remb. 200, reste 0
-  ☐ (M) idem, 5 janv 2027 : 5 j → 70 % = 319 200, remb. 0, reste dû 182 200
-  ☐ (M) Haute saison : créer Vanille 10→15 août 2027, client inconnu (net 1 458 000, taxe 20 000, acompte 438 000)
-  ☐ (M) annulation 13 juil 2027 : 28 j → 0, remb. 438 000, reste 0
-  ☐ (M) annulation 28 juil 2027 : 13 j → 70 % = 1 020 600, remb. 0, reste 582 600
-  ☐ (M) annulation 6 août 2027 : 4 j → 70 % = 1 020 600, reste 582 600
-  ☐ (M) annulation 7 août 2027 : 3 j → 100 % = 1 458 000, reste 1 020 000
-  ☐ (M) Annuler une réservation déjà annulée : refus
-  ☐ (M) Annuler à la date du départ ou après : refus
+  ✔ (M) Rakoto (Ylang 10→14 janv 2027, net 456 000, versé 137 000), annulation 27 déc 2026 : 14 j → pénalité 0, remb. 137 000, reste 0
+  ✔ (M) idem, 3 janv 2027 : 7 j → 30 % = 136 800, remb. 200, reste 0
+  ✔ (M) idem, 5 janv 2027 : 5 j → 70 % = 319 200, remb. 0, reste dû 182 200
+  ✔ (M) Haute saison : créer Vanille 10→15 août 2027, client inconnu (net 1 458 000, taxe 20 000, acompte 438 000)
+  ✔ (M) annulation 13 juil 2027 : 28 j → 0, remb. 438 000, reste 0
+  ✔ (M) annulation 28 juil 2027 : 13 j → 70 % = 1 020 600, remb. 0, reste 582 600
+  ✔ (M) annulation 6 août 2027 : 4 j → 70 % = 1 020 600, reste 582 600
+  ✔ (M) annulation 7 août 2027 : 3 j → 100 % = 1 458 000, reste 1 020 000
+  ✔ (M) Annuler une réservation déjà annulée : refus
+  ✔ (M) Annuler à la date du départ ou après : refus
   ☐ (K) Après annulation, recréer la MÊME réservation : accepté
   ☐ (K) Réserver deux fois de suite le même séjour : le second est refusé (bungalow occupé)
   ☐ (K) Séjours terminés (R9) : séjour annulé ou futur non compté
