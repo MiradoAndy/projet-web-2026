@@ -144,13 +144,13 @@ Kanty - Remises, taxe, acompte (R8 à R12):
           normalisé : LOWER(TRIM(email)) + trim/minuscule côté PHP)
   ✔ (K) R9 : fidélité 5 % (>= 2 séjours) ou 8 % (>= 5) ; NON APPLICABLE si une nuit est de haute saison
   ✔ (K) R10 : garder la plus forte remise, égalité de pourcentage = remise de durée retenue
-  ☐ (K) R10 : montant de remise = intdiv(sous_total * pct + 50, 100), arrondi 0,5 vers le haut
+  ✔ (K) R10 : montant de remise = intdiv(sous_total * pct + 50, 100), arrondi 0,5 vers le haut
   ✔ (K) Pourcentages en constantes nommées (ne pas les écrire en dur à deux endroits)
-  ☐ (K) R11 : taxe = 2 000 Ar * adultes * min(nuits, 7) ; enfants exonérés ; jamais remisée
-  ☐ (K) R12 : acompte = 30 % du NET arrondi au millier supérieur, plafonné au net
-  ☐ (K) R12 : si arrivée dans moins de 7 jours (écart date du jour → arrivée < 7) : net entier
-  ☐ (K) Assembler Devis : nuits, sous-total, remise (type + %), net, taxe, total, acompte, détail
-  ☐ (K) Format de sortie : lignes = [[libellé, valeur]], montants en INT (affichés « Ar »),
+  ✔ (K) R11 : taxe = 2 000 Ar * adultes * min(nuits, 7) ; enfants exonérés ; jamais remisée
+  ✔ (K) R12 : acompte = 30 % du NET arrondi au millier supérieur, plafonné au net
+  ✔ (K) R12 : si arrivée dans moins de 7 jours (écart date du jour → arrivée < 7) : net entier
+  ✔ (K) Assembler Devis : nuits, sous-total, remise (type + %), net, taxe, total, acompte, détail
+  ✔ (K) Format de sortie : lignes = [[libellé, valeur]], montants en INT (affichés « Ar »),
           nombre de nuits et pourcentages en TEXTE sinon la page affiche « 7 Ar »
   ☐ (K) Brancher le devis dans POST /devis après les contrôles du niveau 1 et R7
   ☐ (K) Commit par tâche + hash dans journal-ETU (K)
