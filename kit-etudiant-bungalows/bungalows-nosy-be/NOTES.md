@@ -49,6 +49,10 @@ Signatures convenues entre A et B : `Saison::coefficient(string $nuit): int`, `S
 | 8 | R9 | Séjour dont le départ est le jour même de la date du jour | Il est terminé (départ à la date du jour ou avant) ; la veille, il ne l'est pas | Essais Faly au 14 mai et au 13 mai 2026 |
 | 9 | R12 | Arrivée dans exactement 7 jours, puis dans 6 jours | 7 jours : acompte de 30 % ; moins de 7 : net entier | Essais au 3 et au 4 février 2027 |
 | 10 | R12 | Acompte supérieur au net sur un très petit net | L'acompte est plafonné au net | Essai `Devis::acompte(500)` |
+| 11 | R13 | Annulation après l'arrivée mais avant le départ (arrivée dépassée) | Acceptée, pénalité de 100 % du net ; refusée seulement à partir du jour du départ | Essais « le 13 janvier » et « le 14 janvier » pour Rakoto |
+| 12 | R14 | Arrivée le 14 juillet (moyenne) ou le 15 juillet (haute), annulée 13 jours avant | 30 % le 14 juillet, 70 % le 15 juillet : seule la nuit d'arrivée compte | Essais de `tests/test_annulation.php` |
+| 13 | R2, R15 | Réservation annulée puis recréée à l'identique | Acceptée : l'annulée ne bloque plus | Essai « Après une annulation, recréer la même réservation » |
+| 14 | R15 | Exception pendant la réservation, entre la vérification et l'insertion | `ROLLBACK` dans le `finally` : rien d'enregistré, la base reste utilisable | Essai avec une exception simulée |
 
 ## Table de décision de l'annulation
 
@@ -117,4 +121,7 @@ Ensuite : `remboursement = max(0, versé - pénalité)` et `reste dû = max(0, p
 
 ## Bogue le plus instructif
 
-Cinq lignes : le symptôme, la cause, la correction.
+**Symptôme.** Pour être « prudent », on a ajouté `if (!$terminee && $this->db->inTransaction())` avant le `ROLLBACK` de `Reservations::reserver`. Au lancement des tests, une réservation plantait : « cannot start a transaction within a transaction ». Pire, le test « la transaction est fermée » qui existait déjà réussissait toujours, même avec un `ROLLBACK` retiré.
+**Cause.** `PDO::inTransaction()` ne connaît que les transactions ouvertes par PDO (`beginTransaction()`). Notre `BEGIN IMMEDIATE` est envoyé avec `exec()` : PDO ne le voit pas et répond « faux ». Le `ROLLBACK` n'était donc jamais envoyé, la transaction restait ouverte, et la réservation suivante échouait. Le test, lui, interrogeait aussi `inTransaction()` : il ne pouvait jamais échouer.
+**Correction.** On a retiré la condition (le `ROLLBACK` part dans tous les cas, c'est le rôle du `finally`) et réécrit le test avec `transactionOuverte()` (`tests/outils.php`) : il essaie d'ouvrir une nouvelle transaction, ce que SQLite refuse tant que la précédente est ouverte. Leçon : un test qui ne peut pas échouer ne prouve rien, il faut le voir échouer une fois.
+

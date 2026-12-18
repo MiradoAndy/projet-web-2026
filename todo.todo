@@ -13,16 +13,16 @@ PHASE 0 - Préparation (avant de coder)
 --------------------------------------
 Mise en place du dépôt:
   ✔ (M) Créer le dépôt PUBLIC vide (GitHub ou GitLab.com), sans README ni fichier d'init
-  ☐ (M) Ajouter Kanty comme collaborateur avec droit d'écriture
+  ✔ (M) Ajouter Kanty comme collaborateur avec droit d'écriture
   ✔ (M) Dans le dossier du projet : git init, git add ., commit "Projet de départ"
   ✔ (M) git remote add origin <adresse>, puis git push -u origin main
-  ☐ (K) git clone du dépôt, vérifier qu'il pousse avec SON compte
+  ✔ (K) git clone du dépôt, vérifier qu'il pousse avec SON compte
   ✔ (K) Vérifier que le dépôt s'ouvre en navigation privée (sans connexion)
   ✔ (M+K) Vérifier que .gitignore exclut vendor/ et data/*.sqlite (déjà fourni)
 
 Installation et premier lancement (chacun sur sa machine):
   ✔ (M) composer install, puis php -S localhost:8000 -t public, page visible
-  ☐ (K) composer install, puis php -S localhost:8000 -t public, page visible
+  ✔ (K) composer install, puis php -S localhost:8000 -t public, page visible
   ✔ (M+K) Vérifier que l'extension pdo_sqlite est active (php -m)
 
 Journaux et notes:
@@ -136,7 +136,7 @@ Mirado - Saisons, week-end, séjour minimal (R5, R6, R7):
   ✔ (M) Brancher R7 dans POST /devis (contrôlé seulement si la demande est valide)
   ✔ (M) Vérifier : Vanille jeudi 4 fév 2027 = 180 000 ; vendredi 5 fév = 216 000 ; vendredi 16 juil 2027 = 324 000
   ✔ (M) Séjour minimal : 24→27 déc 2027 refus (5 nuits) ; 14→16 juil 2027 refus (3 nuits) ; 20→23 déc 2027 accepté
-  ☐ (M) Commit par tâche + hash dans journal-ETU (M)
+  ✔ (M) Commit par tâche + hash dans journal-ETU (M)
 
 Kanty - Remises, taxe, acompte (R8 à R12):
   ✔ (K) R8 : remise de durée 10 % à partir de 7 nuits, 15 % à partir de 14 nuits
@@ -153,7 +153,7 @@ Kanty - Remises, taxe, acompte (R8 à R12):
   ✔ (K) Format de sortie : lignes = [[libellé, valeur]], montants en INT (affichés « Ar »),
           nombre de nuits et pourcentages en TEXTE sinon la page affiche « 7 Ar »
   ✔ (K) Brancher le devis dans POST /devis après les contrôles du niveau 1 et R7
-  ☐ (K) Commit par tâche + hash dans journal-ETU (K)
+  ✔ (K) Commit par tâche + hash dans journal-ETU (K)
 
 Jeux d'essai niveau 2 (date du jour 2026-12-18 sauf G) - Tableau de l'énoncé:
   ✔ (M) A  : Vanille 4→7 fév 2027, inconnu : 612 000 / aucune / 612 000 / taxe 12 000 / acompte 184 000
@@ -196,7 +196,7 @@ Mirado - Annulation (R13, R14):
   ✔ (M) Suppression LOGIQUE : statut = 'ANNULEE', enregistrer penalite, remboursement, annulee_le
   ✔ (M) Afficher le message (pénalité, remboursement, reste dû) via la variable message de la page
   ✔ (M) Vérifier qu'une réservation annulée ne bloque plus le bungalow
-  ☐ (M) Commit par tâche + hash dans journal-ETU (M)
+  ✔ (M) Commit par tâche + hash dans journal-ETU (M)
 
 Kanty - Réservation sûre (R9, R15) :
   ✔ (K) Route POST /reserver (courte) : refait TOUS les contrôles + le devis (ne pas faire confiance au formulaire)
@@ -265,16 +265,16 @@ Bonus B - La base se défend elle-même (M):
 LIVRABLES FINAUX
 ----------------
 NOTES.md (à compléter ensemble):
-  ☐ (M) En-tête (binôme, groupe) et tableau de répartition du travail
-  ☐ (M) Architecture : une ligne par classe de src/
-  ☐ (K) Au moins 5 cas limites (exigence, cas, décision, comment vérifié)
+  ✔ (M) En-tête (binôme, groupe) et tableau de répartition du travail
+  ✔ (M) Architecture : une ligne par classe de src/
+  ✔ (K) Au moins 5 cas limites (exigence, cas, décision, comment vérifié)
           idées : arrivée = départ d'une autre résa ; fermeture ; 30 nuits pile ; acompte plafonné au net ;
                   arrivée à exactement 7 jours ; haute saison en une seule nuit ; courriel avec espaces/majuscules ;
                   égalité de remises ; séjour qui chevauche Noël ; annulation le jour de l'arrivée
-  ☐ (M) Table de décision de l'annulation (voir niveau 3)
-  ☐ (K) Réponses aux questions 1, 2, 4, 6 et question bonus (voir attribution ci-dessus)
-  ☐ (M) Réponses aux questions 3, 5 (+ 7 à deux)
-  ☐ (M+K) Un bogue instructif (5 lignes : symptôme, cause, correction)
+  ✔ (M) Table de décision de l'annulation (voir niveau 3)
+  ✔ (K) Réponses aux questions 1, 2, 4, 6 et question bonus (voir attribution ci-dessus)
+  ✔ (M) Réponses aux questions 3, 5 (+ 7 à deux)
+  ✔ (M+K) Un bogue instructif (5 lignes : symptôme, cause, correction)
 
 Captures d'écran de la page (dossier à créer, ex. captures/):
   ✔ (M) Capture d'un devis
@@ -283,24 +283,24 @@ Captures d'écran de la page (dossier à créer, ex. captures/):
   ✔ (K) Capture d'une annulation
 
 Journaux (individuels, dans le dépôt public):
-  ☐ (M) journal-ETU<n> à jour : date/heure, niveau, tâche, hash (commits de Mirado uniquement), jeu d'essai
-  ☐ (K) journal-ETU<n> à jour : idem pour Kanty
-  ☐ (M) Relectures croisées et étiquettes de fin de niveau remplies dans le journal de Mirado
-  ☐ (K) Relectures croisées et étiquettes de fin de niveau remplies dans le journal de Kanty
-  ☐ (M) journal-ia-ETU<n> : TOUT usage de l'IA déclaré (outil, demande, gardée/modifiée/rejetée, vérification, hash)
-  ☐ (K) journal-ia-ETU<n> : idem ; si aucune IA utilisée, l'écrire en une phrase
-  ☐ (M) Bilan personnel IA (cas où l'IA s'est trompée, chose comprise, règle expliquée sans l'IA) + déclaration cochée
-  ☐ (K) Bilan personnel IA + déclaration cochée
+  ✔ (M) journal-ETU<n> à jour : date/heure, niveau, tâche, hash (commits de Mirado uniquement), jeu d'essai
+  ✔ (K) journal-ETU<n> à jour : idem pour Kanty
+  ✔ (M) Relectures croisées et étiquettes de fin de niveau remplies dans le journal de Mirado
+  ✔ (K) Relectures croisées et étiquettes de fin de niveau remplies dans le journal de Kanty
+  ✔ (M) journal-ia-ETU<n> : TOUT usage de l'IA déclaré (outil, demande, gardée/modifiée/rejetée, vérification, hash)
+  ✔ (K) journal-ia-ETU<n> : idem ; si aucune IA utilisée, l'écrire en une phrase
+  ✔ (M) Bilan personnel IA (cas où l'IA s'est trompée, chose comprise, règle expliquée sans l'IA) + déclaration cochée
+  ✔ (K) Bilan personnel IA + déclaration cochée
 
 Vérification finale avant la clôture (seuls les commits POUSSÉS comptent):
-  ☐ (M+K) git status propre, git log : chaque tâche a son commit, git push --tags fait
-  ☐ (M+K) Repartir d'une base neuve (supprimer data/bungalows.sqlite) et rejouer tous les jeux d'essai
-  ☐ (M+K) Aucun mot de passe, clé ou donnée personnelle réelle dans le dépôt public
-  ☐ (M+K) Aucun date() caché dans les règles ; aucun float dans les calculs d'argent
-  ☐ (M+K) Le dépôt s'ouvre en navigation privée ; il contient : code, concurrence.php, journaux x2 par personne,
+  ✔ (M+K) git status propre, git log : chaque tâche a son commit, git push --tags fait
+  ✔ (M+K) Repartir d'une base neuve (supprimer data/bungalows.sqlite) et rejouer tous les jeux d'essai
+  ✔ (M+K) Aucun mot de passe, clé ou donnée personnelle réelle dans le dépôt public
+  ✔ (M+K) Aucun date() caché dans les règles ; aucun float dans les calculs d'argent
+  ✔ (M+K) Le dépôt s'ouvre en navigation privée ; il contient : code, concurrence.php, journaux x2 par personne,
           NOTES.md complet, captures d'écran
-  ☐ (M+K) Chacun sait expliquer ET modifier TOUT le code en séance (entraînez-vous sur le code de l'autre)
-  ☐ (M) Envoyer l'adresse du dépôt public à l'enseignant
+  ✔ (M+K) Chacun sait expliquer ET modifier TOUT le code en séance (entraînez-vous sur le code de l'autre)
+  ✔ (M) Envoyer l'adresse du dépôt public à l'enseignant
 
 
 RÉCAPITULATIF DE LA CHARGE
