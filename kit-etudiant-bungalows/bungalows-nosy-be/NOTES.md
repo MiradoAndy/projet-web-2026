@@ -68,6 +68,10 @@ Signatures convenues entre A et B : `Saison::coefficient(string $nuit): int`, `S
 1. **Condition unique, deux comparaisons.** Deux séjours (a1 → d1) et (a2 → d2) se chevauchent si `a1 < d2` **et** `a2 < d1`. Sur une droite, deux segments sont disjoints si l'un finit avant que l'autre commence (`d1 <= a2` ou `d2 <= a1`) ; le chevauchement est la négation, donc `a2 < d1` et `a1 < d2`. Les comparaisons sont strictes : un départ le jour J et une arrivée le jour J ne se chevauchent pas (cas 1 du tableau). Dans `Disponibilite`, la requête est `arrivee < :depart AND depart > :arrivee`.
 2. **Arrivée le jour d'un départ.** Le départ se fait le matin et l'arrivée l'après-midi : la dernière nuit du premier client est celle de la veille, le bungalow est libre le soir du jour J. Exemple réel : Rakoto quitte Ylang le 14 janvier au matin, Rasoa arrive le 14 janvier en début d'après-midi. Si on refusait cette arrivée, la gérante laisserait une nuit vide pour rien, comme dans un hôtel qui refuserait d'enchaîner deux clients le même jour.
 
+### Niveau 2
+
+4. **Taxe de 28 000 Ar pour 14 nuits (exemple F).** La taxe est comptée sur les 7 premières nuits seulement (R11) : 2 000 Ar x 2 adultes x 7 nuits = 28 000 Ar. Les nuits 8 à 14 ne sont pas taxées. Dans `Devis::taxe`, c'est `min($nuits, 7)` qui plafonne le nombre de nuits. La taxe ne dépend ni de la remise, ni du prix des nuits, et elle se paie sur place : elle n'entre pas dans le calcul de l'acompte.
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.

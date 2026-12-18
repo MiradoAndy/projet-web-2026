@@ -157,18 +157,18 @@ Kanty - Remises, taxe, acompte (R8 à R12):
 
 Jeux d'essai niveau 2 (date du jour 2026-12-18 sauf G) - Tableau de l'énoncé:
   ✔ (M) A  : Vanille 4→7 fév 2027, inconnu : 612 000 / aucune / 612 000 / taxe 12 000 / acompte 184 000
-  ☐ (K) B  : Vanille 8→15 fév, inconnu : 1 332 000 / durée 10 % 133 200 / net 1 198 800 / 28 000 / 360 000
-  ☐ (K) C  : idem B avec faly@exemple.mg (la durée 10 % l'emporte sur la fidélité 8 %)
-  ☐ (K) D  : Vanille 8→13 fév, faly, 3 adultes + 1 enfant : 936 000 / fidélité 8 % 74 880 / 861 120 / 30 000 / 259 000
-  ☐ (K) D2 : Vanille 8→13 fév, rakoto : fidélité 5 % 46 800 / net 889 200 / 20 000 / 267 000
+  ✔ (K) B  : Vanille 8→15 fév, inconnu : 1 332 000 / durée 10 % 133 200 / net 1 198 800 / 28 000 / 360 000
+  ✔ (K) C  : idem B avec faly@exemple.mg (la durée 10 % l'emporte sur la fidélité 8 %)
+  ✔ (K) D  : Vanille 8→13 fév, faly, 3 adultes + 1 enfant : 936 000 / fidélité 8 % 74 880 / 861 120 / 30 000 / 259 000
+  ✔ (K) D2 : Vanille 8→13 fév, rakoto : fidélité 5 % 46 800 / net 889 200 / 20 000 / 267 000
   ✔ (M) E  : Vanille 13→18 juil 2027, faly : 1 350 000 / aucune (haute saison) / taxe 20 000 / acompte 405 000
-  ☐ (K) F  : Baobab 1er→15 mars 2027, inconnu : 3 700 000 / durée 15 % 555 000 / net 3 145 000 / 28 000 / 944 000
-  ☐ (K) G  : Baobab 1er→11 mars, inconnu, date du jour 2027-02-26 : net entier 2 340 000 exigé
+  ✔ (K) F  : Baobab 1er→15 mars 2027, inconnu : 3 700 000 / durée 15 % 555 000 / net 3 145 000 / 28 000 / 944 000
+  ✔ (K) G  : Baobab 1er→11 mars, inconnu, date du jour 2027-02-26 : net entier 2 340 000 exigé
   ✔ (M) H  : Vanille 28 déc 2027→3 janv 2028, 2 adultes + 2 enfants : 1 728 000 / taxe 24 000 / acompte 519 000
 
 Questions niveau 2:
   ☐ (M) Question 3 dans NOTES.md : « non cumulable » (R10) vs « non applicable » (R9)
-  ☐ (K) Question 4 dans NOTES.md : pourquoi 28 000 Ar de taxe pour 14 nuits (exemple F)
+  ✔ (K) Question 4 dans NOTES.md : pourquoi 28 000 Ar de taxe pour 14 nuits (exemple F)
 
 Fin du niveau 2:
   ☐ (M+K) Relecture croisée du code de l'autre (noter hash relu + remarque + hash de suite)
