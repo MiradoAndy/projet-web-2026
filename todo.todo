@@ -124,12 +124,12 @@ Avant de coder:
   ✔ (M+K) Utiliser UNIQUEMENT des entiers (aucun float), arrondi = intdiv(valeur*pct + moitié, diviseur)
 
 Mirado - Saisons, week-end, séjour minimal (R5, R6, R7):
-  ☐ (M) R5 : coefficient de la nuit : haute 150 (15 juil→15 sept, 15 déc→5 janv), moyenne 120
+  ✔ (M) R5 : coefficient de la nuit : haute 150 (15 juil→15 sept, 15 déc→5 janv), moyenne 120
           (1er mai→14 juil, 16 sept→30 nov), basse 100 (le reste). Bornes incluses, test sur MM-JJ
-  ☐ (M) R5 : attention haute saison de fin d'année = « OU », pas « ET » (déc >= 15 OU janv <= 5)
-  ☐ (M) R6 : nuits du vendredi et du samedi majorées de 20 % (format 'N' = 5 ou 6)
-  ☐ (M) R6 : prix d'une nuit = base * saison% * weekend% / 10 000, arrondi 0,5 vers le haut
-  ☐ (M) Produire le détail nuit par nuit [[nuit, prix], ...] et le sous-total
+  ✔ (M) R5 : attention haute saison de fin d'année = « OU », pas « ET » (déc >= 15 OU janv <= 5)
+  ✔ (M) R6 : nuits du vendredi et du samedi majorées de 20 % (format 'N' = 5 ou 6)
+  ✔ (M) R6 : prix d'une nuit = base * saison% * weekend% / 10 000, arrondi 0,5 vers le haut
+  ✔ (M) Produire le détail nuit par nuit [[nuit, prix], ...] et le sous-total
   ☐ (M) R7 : séjour minimal 5 nuits si une nuit entre le 24 déc et le 1er janvier inclus
   ☐ (M) R7 : sinon 3 nuits si au moins UNE nuit de haute saison (tester TOUTES les nuits)
   ☐ (M) R7 : sinon 1 nuit ; l'exigence la plus forte s'applique
