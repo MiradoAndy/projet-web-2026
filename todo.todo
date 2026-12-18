@@ -66,11 +66,11 @@ Mirado - Validation de la demande (R1, R3, R4):
   ✔ (M) R1 : arrivée pas dans le passé (arrivée = jour même permise), date du jour en PARAMÈTRE
   ✔ (M) R1 : départ strictement après l'arrivée
   ✔ (M) Si une date est invalide : afficher SEUL ce refus
-  ☐ (M) R4 : durée de 30 nuits maximum
-  ☐ (M) R4 : au moins un adulte
-  ☐ (M) R3 : adultes + ceil(enfants/2) <= capacité ; refuser les nombres négatifs
-  ☐ (M) Cumuler les refus durée + adulte + capacité quand ils se produisent ensemble
-  ☐ (M) Ne jamais appeler Dates::nuits avant R1 et R4 (risque de boucle infinie sur date folle)
+  ✔ (M) R4 : durée de 30 nuits maximum
+  ✔ (M) R4 : au moins un adulte
+  ✔ (M) R3 : adultes + ceil(enfants/2) <= capacité ; refuser les nombres négatifs
+  ✔ (M) Cumuler les refus durée + adulte + capacité quand ils se produisent ensemble
+  ✔ (M) Ne jamais appeler Dates::nuits avant R1 et R4 (risque de boucle infinie sur date folle)
   ✔ (M) Valider/normaliser le champ « date du jour » (si invalide : refus ou date réelle)
   ☐ (M) Commit + hash dans journal-ETU (M)
 

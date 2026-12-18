@@ -11,6 +11,9 @@ namespace Bungalows;
  */
 final class Validation
 {
+    /** R4 : durée maximale d'un séjour. */
+    public const NUITS_MAXIMUM = 30;
+
     /**
      * Toutes les validations, dans l'ordre de l'énoncé (§ 2.4).
      * - Une date invalide donne SEUL ce refus.
@@ -26,37 +29,90 @@ final class Validation
             return ['Ce bungalow n\'existe pas.'];
         }
 
-        $erreursDates = self::erreursDates($demande['arrivee'], $demande['depart'], $jour);
-        if ($erreursDates !== []) {
-            return $erreursDates;
+        // Une date mal écrite : seul ce refus s'affiche.
+        $illisibles = self::erreursFormat($demande['arrivee'], $demande['depart'], $jour);
+        if ($illisibles !== []) {
+            return $illisibles;
         }
 
-        return $erreursDates;
+        // Les dates sont réelles : on peut compter les nuits sans risque.
+        return array_merge(
+            self::erreursPeriode($demande['arrivee'], $demande['depart'], $jour),
+            self::erreursDuree($demande['arrivee'], $demande['depart']),
+            self::erreursOccupants($demande['adultes'], $demande['enfants'], (int) $bungalow['capacite'])
+        );
     }
 
     /**
-     * R1 : vraies dates, arrivée pas dans le passé, départ strictement après l'arrivée.
+     * R4 : un séjour dure 30 nuits au plus.
+     * Si le départ n'est pas après l'arrivée, c'est R1 qui refuse déjà : pas de second refus.
      *
      * @return string[]
      */
-    public static function erreursDates(string $arrivee, string $depart, string $jour): array
+    public static function erreursDuree(string $arrivee, string $depart): array
     {
-        // Dates mal écrites : on s'arrête là, seul ce refus s'affiche.
-        $invalides = [];
-        if (Dates::lire($jour) === null) {
-            $invalides[] = 'La date du jour (simulation) n\'est pas une date valide (AAAA-MM-JJ).';
+        $nuits = Dates::ecartJours($arrivee, $depart);
+        if ($nuits > self::NUITS_MAXIMUM) {
+            return ['Un séjour dure ' . self::NUITS_MAXIMUM . ' nuits au plus (demandé : ' . $nuits . ' nuits).'];
         }
-        if (Dates::lire($arrivee) === null) {
-            $invalides[] = 'La date d\'arrivée n\'est pas une date valide (AAAA-MM-JJ).';
+        return [];
+    }
+
+    /**
+     * R4 : au moins un adulte. R3 : adultes + enfants/2 (arrondi au supérieur) <= capacité.
+     * Deux enfants (moins de 12 ans) occupent une place.
+     *
+     * @return string[]
+     */
+    public static function erreursOccupants(int $adultes, int $enfants, int $capacite): array
+    {
+        $erreurs = [];
+        if ($adultes < 1) {
+            $erreurs[] = 'Il faut au moins un adulte.';
         }
-        if (Dates::lire($depart) === null) {
-            $invalides[] = 'La date de départ n\'est pas une date valide (AAAA-MM-JJ).';
-        }
-        if ($invalides !== []) {
-            return $invalides;
+        if ($adultes < 0 || $enfants < 0) {
+            $erreurs[] = 'Le nombre d\'adultes et d\'enfants ne peut pas être négatif.';
+            return $erreurs;
         }
 
-        // Les textes AAAA-MM-JJ se comparent directement avec < et >=.
+        $places = $adultes + intdiv($enfants + 1, 2);
+        if ($places > $capacite) {
+            $erreurs[] = 'Capacité dépassée : ' . $adultes . ' adulte(s) et ' . $enfants . ' enfant(s) occupent '
+                . $places . ' place(s) pour ' . $capacite . ' disponible(s).';
+        }
+        return $erreurs;
+    }
+
+    /**
+     * R1 : les dates sont de vraies dates au format AAAA-MM-JJ (le 30 février n'existe pas).
+     * La date du jour de simulation est contrôlée aussi.
+     *
+     * @return string[]
+     */
+    public static function erreursFormat(string $arrivee, string $depart, string $jour): array
+    {
+        $erreurs = [];
+        if (Dates::lire($jour) === null) {
+            $erreurs[] = 'La date du jour (simulation) n\'est pas une date valide (AAAA-MM-JJ).';
+        }
+        if (Dates::lire($arrivee) === null) {
+            $erreurs[] = 'La date d\'arrivée n\'est pas une date valide (AAAA-MM-JJ).';
+        }
+        if (Dates::lire($depart) === null) {
+            $erreurs[] = 'La date de départ n\'est pas une date valide (AAAA-MM-JJ).';
+        }
+        return $erreurs;
+    }
+
+    /**
+     * R1 : arrivée pas dans le passé (le jour même est permis), départ strictement après l'arrivée.
+     * À n'appeler que si les trois dates sont valides.
+     *
+     * @return string[]
+     */
+    public static function erreursPeriode(string $arrivee, string $depart, string $jour): array
+    {
+        // Les textes AAAA-MM-JJ se comparent directement avec < et <=.
         $erreurs = [];
         if ($arrivee < $jour) {
             $erreurs[] = 'L\'arrivée ne peut pas être dans le passé.';
