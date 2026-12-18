@@ -25,13 +25,13 @@ essai('Net, taxe et acompte enregistrés',
     [1458000, 20000, 438000, 'CONFIRMEE', '2026-12-18']);
 essai('Nom et courriel enregistrés sans espaces, courriel en minuscules',
     [$ligne['nom_client'], $ligne['email']], ['Nouveau Client', 'nouveau@exemple.mg']);
-essai('La transaction est fermée après un succès', $db->inTransaction(), false);
+essai('La transaction est fermée après un succès', transactionOuverte($db), false);
 
 titre('Réserver deux fois de suite le même séjour');
 $seconde = $reservations->reserver($demande, '2026-12-18');
 essai('La seconde demande est refusée (bungalow occupé)',
     [$seconde['ok'], contient($seconde['erreurs'], 'occupé')], [false, true]);
-essai('La transaction est fermée après un refus (ROLLBACK)', $db->inTransaction(), false);
+essai('La transaction est fermée après un refus (ROLLBACK)', transactionOuverte($db), false);
 essai('Une seule réservation enregistrée pour ces nuits',
     (int) $db->query("SELECT COUNT(*) FROM reservation WHERE id_bungalow = 2 AND arrivee = '2027-08-10'")->fetchColumn(), 1);
 
@@ -62,7 +62,7 @@ try {
     $exception = true;
 }
 essai('L\'exception remonte', $exception, true);
-essai('La transaction est fermée (ROLLBACK dans le bloc finally)', $db->inTransaction(), false);
+essai('La transaction est fermée (ROLLBACK dans le bloc finally)', transactionOuverte($db), false);
 essai('Rien n\'a été enregistré', (int) $db->query('SELECT COUNT(*) FROM reservation')->fetchColumn(), 10);
 $apres = $reservations->reserver(demandeType(), '2026-12-18');
 essai('La base reste utilisable : une nouvelle réservation passe', $apres['ok'], true);

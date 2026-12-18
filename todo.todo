@@ -238,8 +238,8 @@ Questions niveau 3:
   ✔ (M+K) Question 7 : séquence de la double réservation et rôle de BEGIN IMMEDIATE (voir plus haut)
 
 Fin du niveau 3:
-  ☐ (M+K) Relecture croisée du code de l'autre (noter hash relu + remarque + hash de suite)
-  ☐ (M) git tag niveau-3 puis git push --tags (noter le hash dans le journal)
+  ✔ (M+K) Relecture croisée du code de l'autre (noter hash relu + remarque + hash de suite)
+  ✔ (M) git tag niveau-3 puis git push --tags (noter le hash dans le journal)
 
 
 BONUS (un chacun)

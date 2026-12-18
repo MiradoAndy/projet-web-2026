@@ -79,3 +79,19 @@ function contient(array $refus, string $fragment): bool
     }
     return false;
 }
+
+/**
+ * Vrai si une transaction est encore ouverte sur la connexion.
+ * PDO::inTransaction() ne voit pas un « BEGIN IMMEDIATE » envoyé avec exec() : on essaie donc d'en ouvrir une
+ * nouvelle, ce que SQLite refuse tant que la précédente n'est pas fermée.
+ */
+function transactionOuverte(PDO $db): bool
+{
+    try {
+        $db->exec('BEGIN');
+    } catch (PDOException $e) {
+        return true;
+    }
+    $db->exec('ROLLBACK');
+    return false;
+}
