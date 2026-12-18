@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Annulation;
+use Bungalows\Argent;
 use Bungalows\Base;
 use Bungalows\Controle;
 use Bungalows\Dates;
@@ -139,8 +140,7 @@ Flight::route('POST /reserver', function () {
         refuser($demande, $reservation['erreurs']);
         return;
     }
-    $acompte = number_format($reservation['acompte'], 0, ',', ' ');
-    page(['message' => ['type' => 'ok', 'texte' => 'Réservation n° ' . $reservation['id'] . ' enregistrée. Acompte versé : ' . $acompte . ' Ar.']]);
+    page(['message' => ['type' => 'ok', 'texte' => 'Réservation n° ' . $reservation['id'] . ' enregistrée. Acompte versé : ' . Argent::formater($reservation['acompte']) . '.']]);
 });
 
 Flight::start();

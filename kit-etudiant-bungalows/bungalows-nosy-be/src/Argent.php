@@ -22,6 +22,12 @@ final class Argent
         return self::diviser($montant * $pourcent, 100);
     }
 
+    /** Montant lisible pour la page : 1458000 devient « 1 458 000 Ar ». */
+    public static function formater(int $montant): string
+    {
+        return number_format($montant, 0, ',', ' ') . ' Ar';
+    }
+
     /** Arrondi au millier d'ariary SUPÉRIEUR : 359640 devient 360000, 360000 reste 360000. */
     public static function milliersSuperieur(int $montant): int
     {

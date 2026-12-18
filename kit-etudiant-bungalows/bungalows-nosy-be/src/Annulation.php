@@ -111,8 +111,8 @@ final class Annulation
         return [
             'ok' => true,
             'texte' => 'Réservation n° ' . $id . ' annulée (' . $jours . ' jour(s) avant l\'arrivée). Pénalité : '
-                . self::ariary($calcul['penalite']) . ' (' . $calcul['pourcentage'] . ' % du net). Remboursement : '
-                . self::ariary($calcul['remboursement']) . '. Reste dû : ' . self::ariary($calcul['reste_du']) . '.',
+                . Argent::formater($calcul['penalite']) . ' (' . $calcul['pourcentage'] . ' % du net). Remboursement : '
+                . Argent::formater($calcul['remboursement']) . '. Reste dû : ' . Argent::formater($calcul['reste_du']) . '.',
         ];
     }
 
@@ -120,9 +120,5 @@ final class Annulation
     {
         return ['ok' => false, 'texte' => $texte];
     }
-
-    private static function ariary(int $montant): string
-    {
-        return number_format($montant, 0, ',', ' ') . ' Ar';
-    }
 }
+

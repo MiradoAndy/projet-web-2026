@@ -97,3 +97,11 @@ $disponibilite = new Disponibilite($db);
 essai('Avant l\'annulation : Ylang 14 → 16 janvier occupé', $disponibilite->estLibre(1, '2027-01-14', '2027-01-16'), false);
 (new Annulation($db))->annuler($idRasoa, '2026-12-18');
 essai('Après l\'annulation : Ylang 14 → 16 janvier libre', $disponibilite->estLibre(1, '2027-01-14', '2027-01-16'), true);
+
+titre('Affichage des montants (Argent::formater)');
+essai('1 458 000 Ar avec espaces', \Bungalows\Argent::formater(1458000), '1 458 000 Ar');
+essai('0 Ar', \Bungalows\Argent::formater(0), '0 Ar');
+essai('Le message d\'annulation utilise ce format',
+    str_contains((new Annulation(baseDemo()))->annuler(
+        (int) baseDemo()->query("SELECT id FROM reservation WHERE arrivee = '2027-01-10'")->fetchColumn(), '2027-01-03'
+    )['texte'], 'Pénalité : 136 800 Ar'), true);
