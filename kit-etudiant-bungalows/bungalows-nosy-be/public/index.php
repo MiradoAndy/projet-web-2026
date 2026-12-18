@@ -4,6 +4,7 @@ declare(strict_types=1);
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
+use Bungalows\Annulation;
 use Bungalows\Base;
 use Bungalows\Controle;
 use Bungalows\Devis;
@@ -87,8 +88,13 @@ Flight::route('POST /devis', function () {
     ]);
 });
 
+// Annulation : la « date du jour » du formulaire est la date d'annulation.
+Flight::route('POST /annuler/@id', function ($id) {
+    $resultat = (new Annulation(Base::ouvrir()))->annuler((int) $id, jourDuFormulaire());
+    page(['message' => ['type' => $resultat['ok'] ? 'ok' : 'erreur', 'texte' => $resultat['texte']]]);
+});
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /reserver       enregistre la réservation
-//   POST /annuler/@id    annule une réservation
 
 Flight::start();

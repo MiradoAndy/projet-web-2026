@@ -185,16 +185,16 @@ Avant de coder:
   ✔ (M) Choisir les cas de test à partir de la table (valeurs juste sous / sur chaque seuil)
 
 Mirado - Annulation (R13, R14):
-  ☐ (M) Route POST /annuler/@id (courte, la logique dans Annulation.php)
-  ☐ (M) Refus : réservation inconnue
-  ☐ (M) Refus : réservation déjà annulée
-  ☐ (M) Refus : date d'annulation égale ou postérieure au départ (séjour terminé)
-  ☐ (M) Jours avant l'arrivée = Dates::ecartJours(annulation, arrivée) ; négatif = arrivée dépassée → 100 %
-  ☐ (M) R14 : haute saison = coefficient 150 de la NUIT D'ARRIVÉE seulement (pas le reste du séjour)
-  ☐ (M) R13 : pénalité = pourcentage du NET, intdiv(net * pct + 50, 100)
-  ☐ (M) R13 : remboursement = max(0, versé - pénalité) ; reste dû = max(0, pénalité - versé)
-  ☐ (M) Suppression LOGIQUE : statut = 'ANNULEE', enregistrer penalite, remboursement, annulee_le
-  ☐ (M) Afficher le message (pénalité, remboursement, reste dû) via la variable message de la page
+  ✔ (M) Route POST /annuler/@id (courte, la logique dans Annulation.php)
+  ✔ (M) Refus : réservation inconnue
+  ✔ (M) Refus : réservation déjà annulée
+  ✔ (M) Refus : date d'annulation égale ou postérieure au départ (séjour terminé)
+  ✔ (M) Jours avant l'arrivée = Dates::ecartJours(annulation, arrivée) ; négatif = arrivée dépassée → 100 %
+  ✔ (M) R14 : haute saison = coefficient 150 de la NUIT D'ARRIVÉE seulement (pas le reste du séjour)
+  ✔ (M) R13 : pénalité = pourcentage du NET, intdiv(net * pct + 50, 100)
+  ✔ (M) R13 : remboursement = max(0, versé - pénalité) ; reste dû = max(0, pénalité - versé)
+  ✔ (M) Suppression LOGIQUE : statut = 'ANNULEE', enregistrer penalite, remboursement, annulee_le
+  ✔ (M) Afficher le message (pénalité, remboursement, reste dû) via la variable message de la page
   ☐ (M) Vérifier qu'une réservation annulée ne bloque plus le bungalow
   ☐ (M) Commit par tâche + hash dans journal-ETU (M)
 
