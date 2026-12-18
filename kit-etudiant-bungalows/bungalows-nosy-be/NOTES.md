@@ -39,7 +39,12 @@ Signatures convenues entre A et B : `Saison::coefficient(string $nuit): int`, `S
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | R1 | `2027-2-5` (sans zéros) et 30 février | Refusés : on compare le texte exact lu par `Dates::lire` | Essais de `tests/test_validation.php` et `curl` |
+| 2 | R2 | Arrivée le jour d'un départ (Ylang 16 → 18 janvier) | Acceptée : comparaisons strictes `<` dans la requête | Essai `Ylang 16 → 18 janvier : libre` |
+| 3 | R2 | Départ le jour du début d'une fermeture, arrivée le jour de la réouverture (Vanille) | Acceptés : une fermeture est traitée comme une réservation (début inclus, fin exclue) | Essais du 27 février → 1er mars et du 8 → 10 mars |
+| 4 | R3 | 2 adultes + 1 enfant dans Ylang (2 places) | Refusé : un enfant seul occupe une place entière (arrondi supérieur) | Essai Ylang 2 + 1 |
+| 5 | R4 | Séjour de 30 nuits pile, puis de 31 nuits | 30 acceptées, 31 refusées | Essais 10 février → 12 mars et → 13 mars |
+| 6 | R1 | Nombre d'adultes négatif | Un seul refus « nombre négatif » (pas de second refus « au moins un adulte ») | Essai de la relecture du niveau 1 |
 
 ## Table de décision de l'annulation
 

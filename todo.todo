@@ -26,10 +26,10 @@ Installation et premier lancement (chacun sur sa machine):
   ✔ (M+K) Vérifier que l'extension pdo_sqlite est active (php -m)
 
 Journaux et notes:
-  ☐ (M) Copier journal/modele-journal.md en journal/journal-ETU<numéro Mirado>.md
-  ☐ (M) Copier journal/modele-journal-ia.md en journal/journal-ia-ETU<numéro Mirado>.md
-  ☐ (K) Copier journal/modele-journal.md en journal/journal-ETU<numéro Kanty>.md
-  ☐ (K) Copier journal/modele-journal-ia.md en journal/journal-ia-ETU<numéro Kanty>.md
+  ✔ (M) Copier journal/modele-journal.md en journal/journal-ETU<numéro Mirado>.md
+  ✔ (M) Copier journal/modele-journal-ia.md en journal/journal-ia-ETU<numéro Mirado>.md
+  ✔ (K) Copier journal/modele-journal.md en journal/journal-ETU<numéro Kanty>.md
+  ✔ (K) Copier journal/modele-journal-ia.md en journal/journal-ia-ETU<numéro Kanty>.md
   ✔ (M) NOTES.md : remplir l'en-tête (noms, groupe) et la répartition du travail
   ✔ (M+K) Se mettre d'accord sur l'architecture et les NOMS DES MÉTHODES (voir ci-dessous)
   ✔ (M+K) Décider qui crée quel fichier pour éviter les conflits Git (1 classe = 1 auteur)
@@ -72,7 +72,7 @@ Mirado - Validation de la demande (R1, R3, R4):
   ✔ (M) Cumuler les refus durée + adulte + capacité quand ils se produisent ensemble
   ✔ (M) Ne jamais appeler Dates::nuits avant R1 et R4 (risque de boucle infinie sur date folle)
   ✔ (M) Valider/normaliser le champ « date du jour » (si invalide : refus ou date réelle)
-  ☐ (M) Commit + hash dans journal-ETU (M)
+  ✔ (M) Commit + hash dans journal-ETU (M)
 
 Kanty - Disponibilité (R2):
   ✔ (K) Requête SQL qui COMPTE les conflits : arrivee < :depart AND depart > :arrivee
@@ -81,7 +81,7 @@ Kanty - Disponibilité (R2):
   ✔ (K) Ajouter la table fermeture avec les mêmes bornes (debut < :depart AND fin > :arrivee)
   ✔ (K) Paramètre optionnel « ignorer la réservation n° X » (pour modifier un séjour)
   ✔ (K) Message de refus clair (occupé / fermeture)
-  ☐ (K) Commit + hash dans journal-ETU (K)
+  ✔ (K) Commit + hash dans journal-ETU (K)
 
 Route et page (à deux):
   ✔ (M) Écrire la route POST /devis (courte) : lit demande(), appelle Validation, affiche les refus
