@@ -9,6 +9,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Controle;
+use Bungalows\Devis;
 
 $GLOBALS['essais'] = ['reussis' => 0, 'rates' => 0];
 
@@ -56,6 +57,16 @@ function demandeType(array $surcharge = []): array
 function refusDe(PDO $db, array $demande, string $jour = '2026-12-18'): array
 {
     return Controle::erreurs($db, $demande, $jour);
+}
+
+/**
+ * Le devis d'une demande (sans contrôle de validité : les essais donnent des demandes valides).
+ * Exemple : devisDe($db, ['id_bungalow' => 3, 'arrivee' => '2027-03-01', 'depart' => '2027-03-15'])
+ */
+function devisDe(PDO $db, array $surcharge, string $jour = '2026-12-18'): array
+{
+    $demande = demandeType($surcharge);
+    return (new Devis($db))->calculer(Controle::bungalow($db, $demande['id_bungalow']), $demande, $jour);
 }
 
 /** Vrai si l'un des refus contient le fragment de texte donné. */
