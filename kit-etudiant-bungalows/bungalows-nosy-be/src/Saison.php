@@ -15,6 +15,15 @@ final class Saison
     public const MOYENNE = 120;
     public const BASSE = 100;
 
+    /** R7 : période de Noël, du 24 décembre au 1er janvier inclus (« MM-JJ »). */
+    private const NOEL_DEBUT = '12-24';
+    private const NOEL_FIN = '01-01';
+
+    /** R7 : séjour minimal, en nuits. L'exigence la plus forte s'applique. */
+    public const NUITS_MINIMUM_NOEL = 5;
+    public const NUITS_MINIMUM_HAUTE_SAISON = 3;
+    public const NUITS_MINIMUM_DEFAUT = 1;
+
     /**
      * Périodes de l'énoncé : [pourcentage, premier jour, dernier jour].
      * La haute saison de fin d'année est coupée en deux périodes (15 → 31 décembre, 1er → 5 janvier)
@@ -45,15 +54,6 @@ final class Saison
     {
         return self::coefficient($nuit) === self::HAUTE;
     }
-
-    /** Période de Noël : du 24 décembre au 1er janvier inclus (R7). */
-    private const NOEL_DEBUT = '12-24';
-    private const NOEL_FIN = '01-01';
-
-    /** R7 : séjour minimal, en nuits. */
-    public const NUITS_MINIMUM_NOEL = 5;
-    public const NUITS_MINIMUM_HAUTE_SAISON = 3;
-    public const NUITS_MINIMUM_DEFAUT = 1;
 
     /** Une nuit de Noël est entre le 24 décembre et le 1er janvier (la période traverse le 31 décembre : « ou »). */
     public static function estNuitDeNoel(string $nuit): bool
