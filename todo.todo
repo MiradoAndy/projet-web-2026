@@ -277,8 +277,8 @@ NOTES.md (à compléter ensemble):
   ☐ (M+K) Un bogue instructif (5 lignes : symptôme, cause, correction)
 
 Captures d'écran de la page (dossier à créer, ex. captures/):
-  ☐ (M) Capture d'un devis
-  ☐ (M) Capture d'un refus
+  ✔ (M) Capture d'un devis
+  ✔ (M) Capture d'un refus
   ☐ (K) Capture d'une réservation
   ☐ (K) Capture d'une annulation
 
