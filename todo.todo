@@ -279,8 +279,8 @@ NOTES.md (à compléter ensemble):
 Captures d'écran de la page (dossier à créer, ex. captures/):
   ✔ (M) Capture d'un devis
   ✔ (M) Capture d'un refus
-  ☐ (K) Capture d'une réservation
-  ☐ (K) Capture d'une annulation
+  ✔ (K) Capture d'une réservation
+  ✔ (K) Capture d'une annulation
 
 Journaux (individuels, dans le dépôt public):
   ☐ (M) journal-ETU<n> à jour : date/heure, niveau, tâche, hash (commits de Mirado uniquement), jeu d'essai
