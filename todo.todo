@@ -206,8 +206,8 @@ Kanty - Réservation sûre (R9, R15) :
   ✔ (K) Enregistrer net, taxe et acompte (acompte = verse), cree_le = date du jour (paramètre)
   ✔ (K) Enregistrer le courriel normalisé (minuscule, sans espaces)
   ✔ (K) Message de confirmation ou d'erreur (occupé, etc.)
-  ☐ (K) R9 : vérifier qu'un séjour ANNULÉ ou FUTUR ne compte pas dans les séjours terminés
-  ☐ (K) Commit par tâche + hash dans journal-ETU (K)
+  ✔ (K) R9 : vérifier qu'un séjour ANNULÉ ou FUTUR ne compte pas dans les séjours terminés
+  ✔ (K) Commit par tâche + hash dans journal-ETU (K)
 
 concurrence.php (preuve de concurrence):
   ✔ (K) Ouvrir DEUX connexions SQLite sur le même fichier
@@ -228,9 +228,9 @@ Jeux d'essai annulation (repartir d'une base neuve à chaque fois : supprimer da
   ✔ (M) annulation 7 août 2027 : 3 j → 100 % = 1 458 000, reste 1 020 000
   ✔ (M) Annuler une réservation déjà annulée : refus
   ✔ (M) Annuler à la date du départ ou après : refus
-  ☐ (K) Après annulation, recréer la MÊME réservation : accepté
-  ☐ (K) Réserver deux fois de suite le même séjour : le second est refusé (bungalow occupé)
-  ☐ (K) Séjours terminés (R9) : séjour annulé ou futur non compté
+  ✔ (K) Après annulation, recréer la MÊME réservation : accepté
+  ✔ (K) Réserver deux fois de suite le même séjour : le second est refusé (bungalow occupé)
+  ✔ (K) Séjours terminés (R9) : séjour annulé ou futur non compté
 
 Questions niveau 3:
   ☐ (M) Question 5 : pourquoi arrivée 14 juil (30 %) vs 15 juil (70 %), annulées 13 jours avant
