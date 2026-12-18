@@ -117,11 +117,11 @@ Fin du niveau 1:
 NIVEAU 2 - Tarification  (R5 à R12)
 -----------------------------------
 Avant de coder:
-  ☐ (M+K) Écrire sur une feuille l'ordre de calcul :
+  ✔ (M+K) Écrire sur une feuille l'ordre de calcul :
           nuits → prix de chaque nuit → sous-total → remises (durée, fidélité sauf haute saison)
           → la plus forte → net → taxe → total → acompte
   ✔ (M+K) Figer les signatures entre Saison/Tarif (M) et Remises/Devis (K)
-  ☐ (M+K) Utiliser UNIQUEMENT des entiers (aucun float), arrondi = intdiv(valeur*pct + moitié, diviseur)
+  ✔ (M+K) Utiliser UNIQUEMENT des entiers (aucun float), arrondi = intdiv(valeur*pct + moitié, diviseur)
 
 Mirado - Saisons, week-end, séjour minimal (R5, R6, R7):
   ☐ (M) R5 : coefficient de la nuit : haute 150 (15 juil→15 sept, 15 déc→5 janv), moyenne 120
