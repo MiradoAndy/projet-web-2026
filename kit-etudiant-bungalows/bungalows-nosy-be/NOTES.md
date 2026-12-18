@@ -93,6 +93,7 @@ Ensuite : `remboursement = max(0, versé - pénalité)` et `reste dû = max(0, p
 
 ### Niveau 3
 
+5. **Arrivée le 14 juillet (30 %) contre le 15 juillet (70 %).** La saison de l'annulation est celle de la **nuit d'arrivée** (R14). Le 14 juillet est en saison moyenne (1er mai au 14 juillet) : seuils normaux, donc 13 jours avant l'arrivée tombent dans le palier « 7 à 13 jours » = 30 %. Le 15 juillet est la première nuit de haute saison : les seuils sont doublés, 13 jours est alors dans le palier « 4 à 13 jours » = 70 %. La gérante est plus sévère en haute saison car elle ne peut pas revendre le bungalow, donc il faut prévenir deux fois plus tôt pour le même tarif. Un seul jour d'écart sur la date d'arrivée change donc de colonne de la table de décision. Seule la nuit d'arrivée compte : un séjour qui commence le 12 juillet et dure jusqu'en haute saison garde les seuils normaux (essai de `tests/test_annulation.php`).
 6. **Pourquoi pas de `DELETE` pour une annulation.** Supprimer la ligne ferait perdre à la gérante : (1) la **pénalité et le remboursement** calculés, donc l'argent qu'elle doit encore réclamer (reste dû) ou rendre ; (2) la **trace du client et de la date d'annulation** : elle ne saurait plus qu'une annulation tardive a eu lieu, ni combien de séjours le client a annulés. Elle perdrait aussi l'historique du bungalow (il a été réservé puis libéré). Avec le statut `ANNULEE`, la ligne reste, ne bloque plus le bungalow (la requête filtre sur `CONFIRMEE`) et ne compte pas comme séjour terminé (R9).
 7. **Double réservation et `BEGIN IMMEDIATE`.** Sans verrou, la séquence est :
 
@@ -104,6 +105,15 @@ Ensuite : `remboursement = max(0, versé - pénalité)` et `reste dû = max(0, p
    ```
 
    Résultat : deux réservations `CONFIRMEE` sur les mêmes nuits (`concurrence.php`, partie a). Avec `BEGIN IMMEDIATE`, la transaction prend le verrou d'écriture **dès le début**, avant la vérification : A vérifie et insère en détenant le verrou, et B ne peut même pas commencer sa propre transaction tant que A n'a pas fait `COMMIT` (il reçoit « database is locked »). Quand B réessaie, il voit la réservation de A et se voit refuser le bungalow (partie b). La vérification et l'insertion forment ainsi une seule opération indivisible. `BEGIN` seul (mode différé) ne suffirait pas : le verrou ne serait pris qu'à l'écriture, après la vérification.
+
+### Bonus
+
+**Question bonus : le déclencheur rend-il `BEGIN IMMEDIATE` inutile ?** Non, les deux se complètent (défense en profondeur).
+
+- Le déclencheur **suffit pour l'invariant « pas de chevauchement entre deux réservations confirmées »** : SQLite n'autorise qu'un seul écrivain à la fois, donc le contrôle du déclencheur et l'insertion qui le suit sont indivisibles. Il protège même les `INSERT` faits à la main ou par un autre programme.
+- Mais `BEGIN IMMEDIATE` couvre tout le **scénario de réservation**, pas seulement l'insertion : le devis est calculé à partir de lectures (séjours terminés du client, disponibilité, fermetures). Sans verrou, ces lectures peuvent dater d'avant l'insertion d'un autre client ; avec le verrou, tout est cohérent du début à la fin.
+- Le déclencheur ne contrôle **pas les fermetures** (table `fermeture`), ni la capacité, ni le séjour minimal, et son refus est un message technique (`CHEVAUCHEMENT`) au lieu d'un refus clair affiché à la gérante. L'application doit donc vérifier d'abord, et la base sert de filet de sécurité.
+- Les deux se cumulent sans conflit : la transaction verrouillée vérifie et insère, le déclencheur re-vérifie à l'insertion.
 
 ## Bogue le plus instructif
 

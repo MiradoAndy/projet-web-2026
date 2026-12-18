@@ -233,7 +233,7 @@ Jeux d'essai annulation (repartir d'une base neuve à chaque fois : supprimer da
   ✔ (K) Séjours terminés (R9) : séjour annulé ou futur non compté
 
 Questions niveau 3:
-  ☐ (M) Question 5 : pourquoi arrivée 14 juil (30 %) vs 15 juil (70 %), annulées 13 jours avant
+  ✔ (M) Question 5 : pourquoi arrivée 14 juil (30 %) vs 15 juil (70 %), annulées 13 jours avant
   ✔ (K) Question 6 : pourquoi un DELETE serait une erreur (citer 2 informations perdues)
   ✔ (M+K) Question 7 : séquence de la double réservation et rôle de BEGIN IMMEDIATE (voir plus haut)
 
@@ -252,14 +252,14 @@ Bonus A - Prochaine arrivée libre (K):
   ✔ (K) Commit + hash dans journal-ETU (K)
 
 Bonus B - La base se défend elle-même (M):
-  ☐ (M) Fichier bonus-declencheur.sql : TRIGGER BEFORE INSERT ON reservation, WHEN NEW.statut='CONFIRMEE',
+  ✔ (M) Fichier bonus-declencheur.sql : TRIGGER BEFORE INSERT ON reservation, WHEN NEW.statut='CONFIRMEE',
           RAISE(ABORT, 'CHEVAUCHEMENT') si EXISTS un chevauchement (même bungalow, CONFIRMEE)
-  ☐ (M) Penser aussi au BEFORE UPDATE (réactivation d'une réservation)
-  ☐ (M) Montrer avec deux INSERT directs : le premier passe, le second est refusé avec CHEVAUCHEMENT
-  ☐ (M) Question bonus (NOTES.md) : le déclencheur rend-il BEGIN IMMEDIATE inutile ? Argumenter
+  ✔ (M) Penser aussi au BEFORE UPDATE (réactivation d'une réservation)
+  ✔ (M) Montrer avec deux INSERT directs : le premier passe, le second est refusé avec CHEVAUCHEMENT
+  ✔ (M) Question bonus (NOTES.md) : le déclencheur rend-il BEGIN IMMEDIATE inutile ? Argumenter
           (pistes : le déclencheur couvre le chevauchement mais pas les fermetures, ni le calcul du devis fait
            avant, ni des messages d'erreur clairs ; défense en profondeur, pas remplacement)
-  ☐ (M) Commit + hash dans journal-ETU (M)
+  ✔ (M) Commit + hash dans journal-ETU (M)
 
 
 LIVRABLES FINAUX
