@@ -38,11 +38,30 @@ final class Controle
         if ($erreurs === []) {
             $disponibilite = new Disponibilite($db);
             $erreurs = array_merge(
-                $erreurs,
+                self::erreursSejourMinimal($demande['arrivee'], $demande['depart']),
                 $disponibilite->refus((int) $bungalow['id'], $demande['arrivee'], $demande['depart'])
             );
         }
 
         return $erreurs;
+    }
+
+    /**
+     * R7 : séjour minimal selon la saison des nuits. À n'appeler que pour une demande valide.
+     *
+     * @return string[]
+     */
+    public static function erreursSejourMinimal(string $arrivee, string $depart): array
+    {
+        $nuits = Dates::nuits($arrivee, $depart);
+        $minimum = Saison::sejourMinimal($nuits);
+        if (count($nuits) >= $minimum) {
+            return [];
+        }
+
+        $raison = $minimum === Saison::NUITS_MINIMUM_NOEL
+            ? 'une nuit tombe entre le 24 décembre et le 1er janvier'
+            : 'au moins une nuit est de haute saison';
+        return ['Séjour minimal de ' . $minimum . ' nuits : ' . $raison . ' (demandé : ' . count($nuits) . ' nuit(s)).'];
     }
 }

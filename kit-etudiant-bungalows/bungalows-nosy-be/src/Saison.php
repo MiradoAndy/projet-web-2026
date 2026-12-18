@@ -46,6 +46,36 @@ final class Saison
         return self::coefficient($nuit) === self::HAUTE;
     }
 
+    /** Période de Noël : du 24 décembre au 1er janvier inclus (R7). */
+    private const NOEL_DEBUT = '12-24';
+    private const NOEL_FIN = '01-01';
+
+    /** R7 : séjour minimal, en nuits. */
+    public const NUITS_MINIMUM_NOEL = 5;
+    public const NUITS_MINIMUM_HAUTE_SAISON = 3;
+    public const NUITS_MINIMUM_DEFAUT = 1;
+
+    /** Une nuit de Noël est entre le 24 décembre et le 1er janvier (la période traverse le 31 décembre : « ou »). */
+    public static function estNuitDeNoel(string $nuit): bool
+    {
+        $jour = substr($nuit, 5);
+        return $jour >= self::NOEL_DEBUT || $jour <= self::NOEL_FIN;
+    }
+
+    /**
+     * R7 : séjour minimal pour une liste de nuits. L'exigence la plus forte s'applique :
+     * 5 nuits si au moins une nuit de Noël, sinon 3 si au moins une nuit de haute saison, sinon 1.
+     */
+    public static function sejourMinimal(array $nuits): int
+    {
+        foreach ($nuits as $nuit) {
+            if (self::estNuitDeNoel($nuit)) {
+                return self::NUITS_MINIMUM_NOEL;
+            }
+        }
+        return self::contientHaute($nuits) ? self::NUITS_MINIMUM_HAUTE_SAISON : self::NUITS_MINIMUM_DEFAUT;
+    }
+
     /** Vrai si AU MOINS UNE nuit de la liste est de haute saison (R7 et R9 testent toutes les nuits). */
     public static function contientHaute(array $nuits): bool
     {
