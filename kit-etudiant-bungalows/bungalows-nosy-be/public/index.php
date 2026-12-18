@@ -5,6 +5,10 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Controle;
+
+// Fuseau de l'hôtel : la « vraie » date du jour (quand aucune simulation n'est demandée) est celle de Nosy Be.
+date_default_timezone_set('Indian/Antananarivo');
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -52,8 +56,24 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn () => page());
 
+/** Affiche la liste des refus (la saisie est réaffichée dans le formulaire). */
+function refuser(array $demande, array $erreurs): void
+{
+    page(['saisie' => $demande, 'resultat' => ['erreurs' => $erreurs, 'reservable' => false]]);
+}
+
+// Devis : contrôle de la demande, puis refus ou « demande acceptable ».
+Flight::route('POST /devis', function () {
+    $demande = demande();
+    $erreurs = Controle::erreurs(Base::ouvrir(), $demande, jourDuFormulaire());
+    if ($erreurs !== []) {
+        refuser($demande, $erreurs);
+        return;
+    }
+    page(['saisie' => $demande, 'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.']]);
+});
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 

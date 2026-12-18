@@ -84,10 +84,10 @@ Kanty - Disponibilité (R2):
   ☐ (K) Commit + hash dans journal-ETU (K)
 
 Route et page (à deux):
-  ☐ (M) Écrire la route POST /devis (courte) : lit demande(), appelle Validation, affiche les refus
+  ✔ (M) Écrire la route POST /devis (courte) : lit demande(), appelle Validation, affiche les refus
   ☐ (K) Brancher Disponibilite dans POST /devis (uniquement si la demande est valide)
   ☐ (M+K) Afficher « demande acceptable » (resultat.reservable = true) ou la liste des refus
-  ☐ (M+K) Renvoyer saisie pour réafficher le formulaire
+  ✔ (M+K) Renvoyer saisie pour réafficher le formulaire
   ☐ (M+K) Rappel : R7 et R2 ne sont contrôlés QUE si la demande est valide, et peuvent s'afficher ensemble
 
 Jeux d'essai niveau 1 (date du jour = 2026-12-18) - à cocher un par un:
