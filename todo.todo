@@ -245,11 +245,11 @@ Fin du niveau 3:
 BONUS (un chacun)
 -----------------
 Bonus A - Prochaine arrivée libre (K):
-  ☐ (K) Fonction : (bungalow, nombre de nuits, date de début de recherche) → première date d'arrivée libre
-  ☐ (K) Horizon d'un an maximum, sinon résultat « aucune »
-  ☐ (K) Réutiliser Disponibilite (réservations + fermetures)
-  ☐ (K) L'ajouter à la page (formulaire + affichage du résultat)
-  ☐ (K) Commit + hash dans journal-ETU (K)
+  ✔ (K) Fonction : (bungalow, nombre de nuits, date de début de recherche) → première date d'arrivée libre
+  ✔ (K) Horizon d'un an maximum, sinon résultat « aucune »
+  ✔ (K) Réutiliser Disponibilite (réservations + fermetures)
+  ✔ (K) L'ajouter à la page (formulaire + affichage du résultat)
+  ✔ (K) Commit + hash dans journal-ETU (K)
 
 Bonus B - La base se défend elle-même (M):
   ☐ (M) Fichier bonus-declencheur.sql : TRIGGER BEFORE INSERT ON reservation, WHEN NEW.statut='CONFIRMEE',

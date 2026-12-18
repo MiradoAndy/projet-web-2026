@@ -7,8 +7,11 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Annulation;
 use Bungalows\Base;
 use Bungalows\Controle;
+use Bungalows\Dates;
 use Bungalows\Devis;
+use Bungalows\Disponibilite;
 use Bungalows\Reservations;
+use Bungalows\Validation;
 
 // Fuseau de l'hôtel : la « vraie » date du jour (quand aucune simulation n'est demandée) est celle de Nosy Be.
 date_default_timezone_set('Indian/Antananarivo');
@@ -93,6 +96,32 @@ Flight::route('POST /devis', function () {
 Flight::route('POST /annuler/@id', function ($id) {
     $resultat = (new Annulation(Base::ouvrir()))->annuler((int) $id, jourDuFormulaire());
     page(['message' => ['type' => $resultat['ok'] ? 'ok' : 'erreur', 'texte' => $resultat['texte']]]);
+});
+
+// Bonus A : première date d'arrivée libre pour un nombre de nuits donné.
+Flight::route('POST /prochaine-arrivee', function () {
+    $db = Base::ouvrir();
+    $champs = Flight::request()->data;
+    $bungalow = Controle::bungalow($db, (int) $champs->id_bungalow);
+    $nuits = (int) $champs->nuits;
+    $debut = (string) $champs->debut;
+
+    $erreur = match (true) {
+        $bungalow === null => 'Ce bungalow n\'existe pas.',
+        $nuits < 1 || $nuits > Validation::NUITS_MAXIMUM => 'Le nombre de nuits doit être entre 1 et ' . Validation::NUITS_MAXIMUM . '.',
+        Dates::lire($debut) === null => 'La date de début de recherche n\'est pas une date valide (AAAA-MM-JJ).',
+        default => null,
+    };
+    if ($erreur !== null) {
+        page(['message' => ['type' => 'erreur', 'texte' => $erreur]]);
+        return;
+    }
+
+    $arrivee = (new Disponibilite($db))->prochaineArrivee((int) $bungalow['id'], $nuits, $debut);
+    $texte = $arrivee === null
+        ? 'Aucune arrivée libre pour ' . $nuits . ' nuit(s) dans ' . $bungalow['nom'] . ' dans l\'année qui suit le ' . $debut . '.'
+        : 'Première arrivée libre pour ' . $nuits . ' nuit(s) dans ' . $bungalow['nom'] . ' : ' . $arrivee . ' (départ le ' . Dates::ajouter($arrivee, $nuits) . ').';
+    page(['message' => ['type' => $arrivee === null ? 'erreur' : 'ok', 'texte' => $texte]]);
 });
 
 // Réservation : refait tous les contrôles et le devis (le formulaire n'est pas digne de confiance), puis enregistre.

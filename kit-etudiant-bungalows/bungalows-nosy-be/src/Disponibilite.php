@@ -66,6 +66,24 @@ final class Disponibilite
         return $conflits['reservations'] === 0 && $conflits['fermetures'] === 0;
     }
 
+    /** Bonus A : horizon de la recherche d'une arrivée libre, en jours à partir de la date de début. */
+    public const HORIZON_RECHERCHE_JOURS = 365;
+
+    /**
+     * Bonus A : première date d'arrivée, à partir de $debut, à partir de laquelle $nuits nuits consécutives
+     * sont libres (réservations et fermetures). Renvoie null s'il n'y en a pas dans l'horizon d'un an.
+     */
+    public function prochaineArrivee(int $idBungalow, int $nuits, string $debut): ?string
+    {
+        for ($decalage = 0; $decalage <= self::HORIZON_RECHERCHE_JOURS; $decalage++) {
+            $arrivee = Dates::ajouter($debut, $decalage);
+            if ($this->estLibre($idBungalow, $arrivee, Dates::ajouter($arrivee, $nuits))) {
+                return $arrivee;
+            }
+        }
+        return null;
+    }
+
     /**
      * Refus à afficher : liste vide si la période est libre.
      *
