@@ -167,13 +167,13 @@ Jeux d'essai niveau 2 (date du jour 2026-12-18 sauf G) - Tableau de l'énoncé:
   ✔ (M) H  : Vanille 28 déc 2027→3 janv 2028, 2 adultes + 2 enfants : 1 728 000 / taxe 24 000 / acompte 519 000
 
 Questions niveau 2:
-  ☐ (M) Question 3 dans NOTES.md : « non cumulable » (R10) vs « non applicable » (R9)
+  ✔ (M) Question 3 dans NOTES.md : « non cumulable » (R10) vs « non applicable » (R9)
   ✔ (K) Question 4 dans NOTES.md : pourquoi 28 000 Ar de taxe pour 14 nuits (exemple F)
 
 Fin du niveau 2:
   ✔ (M+K) Relecture croisée du code de l'autre (noter hash relu + remarque + hash de suite)
   ✔ (K) git tag niveau-2 puis git push --tags (noter le hash dans le journal)
-  ☐ (M+K) Compléter les cas limites de NOTES.md (R7 sur plusieurs nuits, égalité de remises, etc.)
+  ✔ (M+K) Compléter les cas limites de NOTES.md (R7 sur plusieurs nuits, égalité de remises, etc.)
 
 
 NIVEAU 3 - Annulation et réservation sûre  (R9, R13, R14, R15)

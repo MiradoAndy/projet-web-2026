@@ -45,6 +45,10 @@ Signatures convenues entre A et B : `Saison::coefficient(string $nuit): int`, `S
 | 4 | R3 | 2 adultes + 1 enfant dans Ylang (2 places) | Refusé : un enfant seul occupe une place entière (arrondi supérieur) | Essai Ylang 2 + 1 |
 | 5 | R4 | Séjour de 30 nuits pile, puis de 31 nuits | 30 acceptées, 31 refusées | Essais 10 février → 12 mars et → 13 mars |
 | 6 | R1 | Nombre d'adultes négatif | Un seul refus « nombre négatif » (pas de second refus « au moins un adulte ») | Essai de la relecture du niveau 1 |
+| 7 | R5, R7 | Nuit du 31 décembre ou du 1er janvier : la période de Noël traverse le changement d'année | Test « 12-24 ou 01-01 » sur le mois et le jour ; la haute saison de fin d'année est coupée en deux périodes | Essais « nuit du 31 décembre seule » et « 1er janvier » |
+| 8 | R9 | Séjour dont le départ est le jour même de la date du jour | Il est terminé (départ à la date du jour ou avant) ; la veille, il ne l'est pas | Essais Faly au 14 mai et au 13 mai 2026 |
+| 9 | R12 | Arrivée dans exactement 7 jours, puis dans 6 jours | 7 jours : acompte de 30 % ; moins de 7 : net entier | Essais au 3 et au 4 février 2027 |
+| 10 | R12 | Acompte supérieur au net sur un très petit net | L'acompte est plafonné au net | Essai `Devis::acompte(500)` |
 
 ## Table de décision de l'annulation
 
@@ -70,6 +74,7 @@ Signatures convenues entre A et B : `Saison::coefficient(string $nuit): int`, `S
 
 ### Niveau 2
 
+3. **« Non cumulable » (R10) et « non applicable » (R9).** Une remise *non applicable* n'existe pas pour ce séjour : en haute saison, la fidélité vaut 0 %, quel que soit le nombre de séjours terminés (exemple E : Faly a 5 séjours mais ne reçoit rien). Une remise *non cumulable* existe, mais elle est écartée parce qu'une autre est plus forte : dans l'exemple C, Faly a droit à 8 % de fidélité et à 10 % de longue durée, on garde seulement les 10 %. Dans le code : `Remises::pourcentageFidelite` renvoie 0 en haute saison (non applicable), puis `Remises::choisir` compare les pourcentages restants (non-cumul).
 4. **Taxe de 28 000 Ar pour 14 nuits (exemple F).** La taxe est comptée sur les 7 premières nuits seulement (R11) : 2 000 Ar x 2 adultes x 7 nuits = 28 000 Ar. Les nuits 8 à 14 ne sont pas taxées. Dans `Devis::taxe`, c'est `min($nuits, 7)` qui plafonne le nombre de nuits. La taxe ne dépend ni de la remise, ni du prix des nuits, et elle se paie sur place : elle n'entre pas dans le calcul de l'acompte.
 
 ## Bogue le plus instructif
