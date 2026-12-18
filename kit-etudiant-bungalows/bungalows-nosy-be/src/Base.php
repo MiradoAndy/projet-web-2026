@@ -36,6 +36,8 @@ final class Base
         $db = new PDO($dsn);
         $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+        // Délai d'attente d'un verrou SQLite : 5 secondes (60 par défaut), pour ne pas bloquer la page.
+        $db->setAttribute(PDO::ATTR_TIMEOUT, 5);
         $db->exec('PRAGMA foreign_keys = ON');
         return $db;
     }

@@ -8,6 +8,7 @@ use Bungalows\Annulation;
 use Bungalows\Base;
 use Bungalows\Controle;
 use Bungalows\Devis;
+use Bungalows\Reservations;
 
 // Fuseau de l'hôtel : la « vraie » date du jour (quand aucune simulation n'est demandée) est celle de Nosy Be.
 date_default_timezone_set('Indian/Antananarivo');
@@ -83,7 +84,7 @@ Flight::route('POST /devis', function () {
             'erreurs' => [],
             'lignes' => Devis::lignes($devis),
             'detail' => $devis['detail'],
-            'reservable' => false, // passe à true quand POST /reserver existe (niveau 3)
+            'reservable' => true, // la page propose le bouton « Réserver » (POST /reserver)
         ],
     ]);
 });
@@ -94,7 +95,23 @@ Flight::route('POST /annuler/@id', function ($id) {
     page(['message' => ['type' => $resultat['ok'] ? 'ok' : 'erreur', 'texte' => $resultat['texte']]]);
 });
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /reserver       enregistre la réservation
+// Réservation : refait tous les contrôles et le devis (le formulaire n'est pas digne de confiance), puis enregistre.
+Flight::route('POST /reserver', function () {
+    $demande = demande();
+    try {
+        $reservation = (new Reservations(Base::ouvrir()))->reserver($demande, jourDuFormulaire());
+    } catch (PDOException $e) {
+        // Une autre réservation est en cours d'enregistrement : la base est verrouillée.
+        refuser($demande, ['Une autre réservation est en cours d\'enregistrement. Réessayez dans un instant.']);
+        return;
+    }
+
+    if (!$reservation['ok']) {
+        refuser($demande, $reservation['erreurs']);
+        return;
+    }
+    $acompte = number_format($reservation['acompte'], 0, ',', ' ');
+    page(['message' => ['type' => 'ok', 'texte' => 'Réservation n° ' . $reservation['id'] . ' enregistrée. Acompte versé : ' . $acompte . ' Ar.']]);
+});
 
 Flight::start();

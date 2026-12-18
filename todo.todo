@@ -199,13 +199,13 @@ Mirado - Annulation (R13, R14):
   ☐ (M) Commit par tâche + hash dans journal-ETU (M)
 
 Kanty - Réservation sûre (R9, R15) :
-  ☐ (K) Route POST /reserver (courte) : refait TOUS les contrôles + le devis (ne pas faire confiance au formulaire)
-  ☐ (K) Méthode de réservation : BEGIN IMMEDIATE (exec, pas beginTransaction qui est différé)
-  ☐ (K) Dans la transaction : vérifier la disponibilité PUIS insérer
-  ☐ (K) try/finally : COMMIT en cas de succès, ROLLBACK dans TOUS les autres cas (même exception)
-  ☐ (K) Enregistrer net, taxe et acompte (acompte = verse), cree_le = date du jour (paramètre)
-  ☐ (K) Enregistrer le courriel normalisé (minuscule, sans espaces)
-  ☐ (K) Message de confirmation ou d'erreur (occupé, etc.)
+  ✔ (K) Route POST /reserver (courte) : refait TOUS les contrôles + le devis (ne pas faire confiance au formulaire)
+  ✔ (K) Méthode de réservation : BEGIN IMMEDIATE (exec, pas beginTransaction qui est différé)
+  ✔ (K) Dans la transaction : vérifier la disponibilité PUIS insérer
+  ✔ (K) try/finally : COMMIT en cas de succès, ROLLBACK dans TOUS les autres cas (même exception)
+  ✔ (K) Enregistrer net, taxe et acompte (acompte = verse), cree_le = date du jour (paramètre)
+  ✔ (K) Enregistrer le courriel normalisé (minuscule, sans espaces)
+  ✔ (K) Message de confirmation ou d'erreur (occupé, etc.)
   ☐ (K) R9 : vérifier qu'un séjour ANNULÉ ou FUTUR ne compte pas dans les séjours terminés
   ☐ (K) Commit par tâche + hash dans journal-ETU (K)
 
